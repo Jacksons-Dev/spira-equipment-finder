@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spira Research</title>
+<title>Spira Challenge · NSGNSNCNONENNENBB</title>
 <style>
 :root{color-scheme:dark;--bg:#10151b;--rail:#151b22;--surface:#19212a;--surface2:#202a34;--line:#303b46;--text:#e5ebf1;--muted:#9caab8;--faint:#748392;--accent:#74c9c1;--accentbg:#193b3c;--focus:#91dfd6}
 *{box-sizing:border-box}
@@ -185,25 +185,27 @@ details.zone{border-color:#35495b;background:#161e27}
 .compare-actions button:hover{color:var(--text)}
 .compare-actions[hidden]{display:none!important}
 .mobile-selected:empty,.mobile-pages:empty{display:none!important}
-</style>
+nav .guide-link{display:flex;align-items:center;padding:10px;color:var(--muted);text-decoration:none;font-weight:550;border:1px solid transparent;border-radius:6px}nav .guide-link:hover{color:var(--text);background:var(--surface2)}@media(max-width:800px){nav .guide-link{padding:7px;font-size:12px}}</style>
 <link rel="stylesheet" href="steals.css">
 <link rel="stylesheet" href="capture.css">
 <link rel="stylesheet" href="farming.css?v=2">
+<link rel="stylesheet" href="spira-theme.css">
 </head>
-<body>
+<body class="tools-site">
 <div class="shell">
   <aside class="rail">
     <div class="brand">
       <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 37 12v16L20 38 3 28V12L20 2Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 15 12 7 12-7M8 21l12 7 12-7M20 8v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><div class="brand-name">Spira Research</div><small>FFX HD workspace</small></div>
+      <div><div class="brand-name">Spira Challenge</div><small>NSGNSNCNONENNENBB</small></div>
     </div>
     <div class="rail-label">Workspace</div>
     <nav id="toolNav" aria-label="Workspace">
       <button id="eqtab" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></svg>Equipment</button>
     <button type="button" id="stealtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM8 9V5h8v4"/></svg>Steal Finder</button>
       <button type="button" id="capturetab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9l2 2 5-5M8 15h8"/></svg>Capture Guide</button>
-      </nav>
-    <div class="rail-footer"><span class="status-dot"></span>Local workspace<br><small>Read-only archive</small></div>
+      <button type="button" id="guidetab">Challenge Guide</button>
+      </nav><details id="guideSections" hidden><summary>Guide sections</summary><nav id="guideZoneNav" aria-label="Guide sections"></nav></details>
+    <div class="rail-footer"><span class="status-dot"></span>NSGNSNCNONENNENBB<br><small>Gear · Steal · Capture · Walkthrough</small></div>
   </aside>
   <div class="workspace">
     <div class="topbar"><span>Research &nbsp; / &nbsp; <strong id="breadcrumb">Equipment</strong></span><span class="edition">Final Fantasy X · HD Remaster</span></div>
@@ -211,7 +213,7 @@ details.zone{border-color:#35495b;background:#161e27}
       <div id="connectionWarning" class="warn hidden" role="alert"></div>
       <section id="equipment">
         <div class="page-heading">
-          <div><div class="eyebrow">Equipment database</div><h1>Equipment search</h1><p>Explore enemy drops and compare outcomes by zone.</p></div>
+          <div><div class="eyebrow">Challenge equipment</div><h1>Equipment search</h1><p>Find the weapons and armour that keep your challenge run moving. Compare drops, choose your target and plan your farming.</p></div>
           <details class="reference"><summary>Probability reference</summary><p>Percentages use 4,096 equally weighted cases from 256 HD startup seeds and 16 aligned prior stream advances. Two item checks precede equipment generation. Farming estimates assume independent kills with a constant matching chance. Actual RNG and battle history can differ.</p></details>
         </div>
         <div class="research-grid">
@@ -337,6 +339,7 @@ details.zone{border-color:#35495b;background:#161e27}
         <div id="captureResults"></div>
         <p class="hint capture-source">Roster reference · <a href="https://jegged.com/Games/Final-Fantasy-X/Monster-Arena/" target="_blank" rel="noopener">Monster Arena</a> · <a href="https://www.supercheats.com/playstation2/walkthroughs/finalfantasyx-walkthrough20.txt" target="_blank" rel="noopener">Zzanmato’s challenge guide</a></p>
       </section>
+    <section id="guide" hidden aria-label="Challenge Guide"><iframe id="guideFrame" title="NSGNSNCNONENNENBB challenge guide"></iframe></section>
     </main>
   </div>
 </div>
@@ -346,5 +349,5 @@ details.zone{border-color:#35495b;background:#161e27}
 <script src="strategies.js"></script>
 <script src="steals.js"></script>
 <script src="capture.js"></script>
-</body>
+<script src="workspace.js"></script></body>
 </html>

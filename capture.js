@@ -146,30 +146,6 @@
 
   window.addEventListener('storage',e=>{if(e.key===storageKey||e.key===null){rememberOpen();read();render()}});
 
-  function sync(){
-
-    const active=location.hash==='#capture';
-
-    $('capture').hidden=!active;
-
-    $('capturetab').classList.toggle('active',active);
-
-    if(active){
-
-      $('equipment').hidden=true;$('steals').hidden=true;
-
-      for(const id of ['eqtab','stealtab']){$(id).classList.remove('active');$(id).removeAttribute('aria-current')}
-
-      $('capturetab').setAttribute('aria-current','page');$('breadcrumb').textContent='Capture Guide';
-
-    }else $('capturetab').removeAttribute('aria-current');
-
-  }
-
-  $('capturetab').onclick=()=>{location.hash='capture';sync();window.scrollTo(0,0)};
-
-  window.addEventListener('hashchange',sync);sync();
-
   fetch('data/capture-strategies.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
 
     strategies=d;if(loaded)render();

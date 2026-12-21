@@ -60,3 +60,7 @@ are shown as cards, with page controls for longer lists.
 Spira Equipment Finder is an unofficial fan research tool. Final Fantasy X and
 its game data belong to their respective rights holders. Zone associations
 come from encounter tables, and access may depend on story progress.
+
+## Challenge guide
+
+Open `challenge-guide/` from the site navigation. Editable source and rebuild instructions are in `guide-source/README.md`.
