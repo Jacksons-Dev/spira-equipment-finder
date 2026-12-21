@@ -1,0 +1,177 @@
+/* Naming priorities and names adapted from FFX-RNG-tracker (MIT).
+   See licenses/LICENSE-RNG-tracker.txt. Names are inferred from equipment. */
+(function(root){
+  'use strict';
+  const names={"weapon":[["Caladbolg","Nirvana","Masamune","Spirit Lance","World Champion","Onion Knight","Godhand"],["Brotherhood","-","-","-","-","-","-"],["Taming Sword","Herding Staff","Beastmaster","Taming Spear","Catcher","Trapper Mog","Iron Grip"],["Crystal Sword","Arc Arcana","Conqueror","Quadforce","Four-on-One","Moomba Quartet","Deus Ex Machina"],["Excalibur","Abraxas","Heaven's Cloud","Gungnir","Grand Slam","Soul of Mog","Kaiser Knuckles"],["Ragnarok","Heavenly Axis","Muramasa","Luin","Blowout","Space Soul","Victorix"],["Balmung","Judgement","Alkaid","Gae Balg","Rout","Space Master","Unlimited"],["Save The Queen","Seraphim Rod","Peacemaker","Venus Gospel","Tie Breaker","Space King","Warmonger"],["Heartbreaker","Rod of Roses","Genji Blade","Highwind","Winning Streak","Space Force","Overload"],["Lionheart","Nimbus Rod","Dragonkiller","Berserker","Scoring Spree","Space Energy","Override"],["Durandal","Wonder Wing","Painkiller","Horn of the Ronso","Triple Score","Comet Cactuar","Golden Arm"],["Ascalon","Wing Wand","Divider","Chariot","Double Score","Star Cactuar","Golden Hand"],["Ambitious","Wonder Wand","The Nameless","Transmuter","Rookie Star","Lord Cactuar","Ironside"],["Hrunting","Laevatein","Ogrekiller","Kain's Lance","Buzzerbeater","Space Power","Battle Freak"],["Astral Sword","Astral Rod","Murasame","Astral Spear","Overtime","Magical Cactuar","Infinity"],["Apocalypse","Chaos Rod","Riot Blade","Chaos Lance","Penalty Master","Chaotic Cait Sith","Tempest Claw"],["Master Sword","Power Staff","Master Ogre","Giant Spear","Ace Striker","Space Warrior","Spartan"],["Runemaster","Shining Staff","Master Djinn","Titan Lance","Ace Wizard","Space Mage","Brunhilde"],["Warlock","Faerie Staff","Matoya's Blade","Eldritch Lance","Over the Top","Mana Mog","Valkyrie"],["Arc Sword","Magistral Rod","Inducer","Shamanic Spear","Halftime","Cactuar Wizard","Magical Rave"],["Gilventure","El Dorado","Gilmonger","Prospector","Free Agent","Space Bandit","Stickyfingers"],["Tri-Steel","Tri-Rod","Ichimonji","Trident","Tricolor","Moomba Trio","Rising Sun"],["Helter-Skelter","Wicked Wand","Corrupter","Vicious Lance","Triple Penalty","Abaddon Cait Sith","Typhoon Claw"],["Vendetta","Nemesis Rod","Ashura","Dragoon Lance","Turnover","Vengeful Cactuar","Untouchable"],["Avenger","Defender","Kotetsu","Rebel Lance","Rematch","Raging Cactuar","Tit-for-Tat"],["Prism Steel","Prism Rod","Prism Blade","Prism Spear","Prism Ball","Prism Cactuar","Prism Claw"],["Mirage Sword","Mirage Rod","Mirage Blade","Mirage Lance","Mirage Ball","Booster Cactuar","Mirage Claw"],["Lifesaver","Healing Rod","Lifegiver","Healer Spear","Comeback","Medical Mog","Survivor"],["Sonic Steel","Wind Rod","Sonic Blade","Sonic Lance","Breakaway","Swift Cactuar","Vanguard"],["Vigilante","Conductor","Sentry","Detector","First Goal","Cactuar Spy","Sonar"],["Dance Macabre","Punisher","Assassin Blade","Thanatos Lance","Sudden Death","Wicked Cait Sith","Executioner"],["Largamente","Impasse","Blockade","Net Spear","Timeout","Chronos Cait Sith","Clockwork"],["Gravestone","Calcite Staff","Stillblade","Rock Buster","Stone Cold","Stone Cait Sith","Colossus"],["Sidewinder","Bizarre Staff","Venomous Blade","Venom Spike","Violation","Toxic Cait Sith","Manticore Claw"],["Nightmare","Staff of Thorns","Dozing Blade","Hypnos Spear","Sleeper","Dreamy Cait Sith","Lights Out"],["Mage Masher","Reticent Staff","Tacit Blade","Mage Hunter","Muffler","Mute Cait Sith","Mage Husher"],["Nightbringer","Darkness Staff","Dark Blade","Darkbringer","Blackout","Dark Cait Sith","Jammer"],["Knight Sword","Monk Staff","Ogre Blade","Knight Lance","Power Play","Power Mog","Iron Claw"],["Wizard Sword","Mage's Staff","Djinn Blade","Wizard Lance","Virtuoso","Magician Mog","The Ogre"],["Double-Edge","Dual Rod","Dual Blade","Twin Lance","Double Header","Moomba Duo","Dual Claw"],["Razzmatazz","Ominous Rod","Chaos Blade","Calamity Spear","Double Penalty","Ominous Cait Sith","Hurricane Claw"],["Deathbringer","Death Wand","Critical Blade","Matador Spear","Rough Play","Fatal Cait Sith","Ninja Claw"],["Stunning Steel","Entangling Rod","Stunner","Web Lance","Delay of Game","Late Cait Sith","Clock Hand"],["Basilisk Steel","Break Rod","Gorgon Gaze","Break Lance","T.K.O.","Fossil Cait Sith","Break Knuckles"],["Poison Steel","Belladonna Wand","Spider's Kiss","Snakehead","Rulebreaker","Noxious Cait Sith","Poison Claw"],["Lullaby Steel","Lullaby Rod","Peaceful Slumber","Dream Lance","Dream Team","Sleepy Cait Sith","Daydreamer"],["Muted Steel","Rod of Silence","Soundless Scream","Silent Spear","Noisebreaker","Quiet Cait Sith","Tongue Holder"],["Twilight Steel","Rod of Darkness","Blurry Moon","Dusk Lance","Blind Pass","Blinding Cait Sith","Eye Poker"],["Hunter's Sword","Rod of Wisdom","Hunter's Blade","Hunter's Spear","Scout","Cactuar Scope","Hawkeye"],["Flametongue","Rod of Fire","Fire Blade","Heat Lance","Fire Ball","Fire Moomba","Hot Knuckles"],["Ice Brand","Rod of Ice","Frost Blade","Ice Lance","Ice Ball","Ice Moomba","Ice Claw"],["Lightning Steel","Rod of Lightning","Thunder Blade","Thunder Spear","Thunder Ball","Thunder Moomba","Shocking Fist"],["Liquid Steel","Rod of Water","Water Blade","Tidal Spear","Water Ball","Water Moomba","Tidal Knuckles"],["P-Steel","P-Staff","P-Blade","P-Lance","P-Ball","P-Mog","P-Claw"],["M-Steel","M-Staff","M-Blade","M-Lance","M-Ball","M-Mog","M-Claw"],["S-Steel","S-Staff","S-Blade","S-Lance","S-Ball","S-Mog","S-Claw"],["A-Steel","A-Staff","A-Blade","A-Lance","A-Ball","A-Mog","A-Claw"],["Variable Steel","Malleable Staff","Shiranui","Shapeshifter","All-Rounder","Morphing Mog","Flexible Arm"],["Force Saber","Force Rod","Basara Blade","Force Lance","Ovation","Moomba Force","Force Knuckles"],["Baroque Sword","Ductile Rod","Shimmering Blade","Halberd","Switch Hitter","Variable Mog","Devastator"],["Sorcery Sword","Sorcery Rod","Spiritual Blade","Magic Lance","Trickster","Moomba Mage","Magic Knuckles"],["Soldier's Saber","Full Metal Rod","Nodachi","Full Metal Spear","Striker","Moomba Warrior","Buster Knuckles"],["Rune Steel","Rune Rod","Rune Blade","Rune Lance","Rune Ball","Rune Mog","Magic Claw"],["Enchanted Sword","Enchanted Rod","Magic Blade","Enchanted Lance","Magic Ball","Magical Mog","Magic Glove"],["Fencing Saber","Rod of Striking","War Blade","Striking Spear","Hyper Ball","Buster Mog","Buster Claw"],["Warrior's Sword","Rod of Beating","Knight Blade","Heavy Spear","Power Ball","Attack Mog","Buster Glove"],["Slasher","Spiked Rod","Katana","Harpoon","Center Forward","Stinger Mog","Barbed Knuckles"],["Longsword","Staff","Blade","Spear","Official Ball","Moogle","Claw"]],"armor":[["Endless Road","Solomon Ring","Overlord","Pride of the Ronso","Indomitable","Samantha Soul","Dreadnought"],["Sanctuary","Holy Ring","Solidity","Acropolis","Shutout","Eternity","Impervious"],["Genji Shield","Arcane Ring","Genji Bracer","Genji Armlet","Super Goalie","Minerva Bangle","Atlas"],["Emblem","Mythical Ring","Dragon Lord","Sage's Armlet","High Spirits","Mythical Bangle","Celestial"],["Crystal Shield","Sophia Ring","Glutton","Crystal Armlet","Final Four","Draupnir","Invincible"],["Aegis Shield","Aegis Ring","Resistant","Aegis Armlet","Great Four","Aegis Bangle","Armada"],["Golem Shield","Blessed Ring","Warder","Adamantite","The Guardian","Precious Bangle","Triumph"],["Revive Shield","Savior Ring","Immortal","Orichalcum","Automatic","Imperial Bangle","Intrepid"],["Rescue Shield","Healing Ring","Healer","Safe Passage","First Aid","Auto Bangle","Goliath"],["Paladin Shield","Forbidding Ring","Undefeated","Ronso Armlet","Keeper","Black Ribbon","Argonaut"],["Diamond Shield","Diamond Ring","Diamond Bracer","Diamond Armlet","Power Armguard","Diamond Bangle","Diamond Targe"],["Ruby Shield","Ruby Ring","Ruby Bracer","Ruby Armlet","Magic Armguard","Ruby Bangle","Ruby Targe"],["Dynasty Shield","Fortitude Ring","Battle Bracer","Enhanced Armlet","Power Ace","Queen's Bangle","Warlord"],["Magister Shield","Magical Ring","Magical Bracer","Magical Armlet","Magic Ace","Magister Bangle","Dominator"],["Collector's Shield","Collector Ring","Collector Bracer","Collector Armlet","Best Play","Collector Bangle","Buccaneer"],["Treasure Shield","Treasure Ring","Treasure Bracer","Treasure Armlet","Great Play","Treasure Bangle","Corsair"],["Shield of Hope","Ring of Hope","Bracer of Hope","Armlet of Hope","Benchwarmer","Bangle of Hope","Targe of Hope"],["Assault Shield","Assault Ring","Assault Bracer","Assault Armlet","Triple Guard","Assault Bangle","Assault Targe"],["Phantom Shield","Phantom Ring","Phantom Bracer","Phantom Armlet","Element Save","Phantom Bangle","Phantom Targe"],["Recovery Shield","Recovery Ring","Recovery Bracer","Recovery Armlet","Recovery Armguard","Recovery Bangle","Recovery Targe"],["Spiritual Shield","Spiritual Ring","Spiritual Bracer","Spiritual Armlet","Spiritual Armguard","Spiritual Bangle","Spiritual Targe"],["Phoenix Shield","Phoenix Ring","Phoenix Bracer","Phoenix Armlet","Miracle Comeback","Phoenix Bangle","Phoenix Targe"],["Curative Shield","Curative Ring","Curative Bracer","Curative Armlet","Top Shape","Curative Bangle","Curative Targe"],["Rainbow Shield","Rainbow Ring","Rainbow Bracer","Rainbow Armlet","Miracle Save","Rainbow Bangle","Phalanx"],["Shining Shield","Shining Ring","Shining Bracer","Shining Armlet","Last-Ditch","Shining Bangle","Tercio"],["Faerie Shield","Faerie Ring","Faerie Bracer","Faerie Armlet","Triple Guard","Faerie Bangle","Talisman"],["Peaceful Shield","Peaceful Ring","Peaceful Bracer","Peaceful Armlet","Off Season","Peaceful Bangle","Peaceful Targe"],["Shaman Shield","Shaman Ring","Shaman Bracer","Shaman Armlet","Shaman Armguard","Shaman Bangle","Shaman Targe"],["Barrier Shield","Barrier Ring","Barrier Bracer","Barrier Armlet","Hat Trick","Barrier Bangle","Victorious"],["Star Shield","Star Ring","Star Bracer","Star Armlet","Pep Talk","Star Bangle","Star Targe"],["Marching Shield","Marching Ring","Marching Bracer","Marching Armlet","Auto Armguard","Marching Bangle","Marching Targe"],["Moon Shield","Moon Ring","Moon Bracer","Moon Armlet","Danger Armguard","Moon Bangle","Moon Targe"],["Regen Shield","Regen Ring","Regen Bracer","Regen Armlet","Second Wind","Regen Bangle","Regen Targe"],["Haste Shield","Haste Ring","Haste Bracer","Haste Armlet","Fast Break","Haste Bangle","Haste Targe"],["Reflect Shield","Reflect Ring","Reflect Bracer","Reflect Armlet","Reflect Armguard","Reflect Bangle","Reflect Targe"],["Shell Shield","Shell Ring","Shell Bracer","Shell Armlet","Shell Armguard","Shell Bangle","Shell Targe"],["Protect Shield","Protect Ring","Protect Bracer","Protect Armlet","Protect Armguard","Protect Bangle","Protect Targe"],["Platinum Shield","Platinum Ring","Platinum Bracer","Platinum Armlet","Platinum Armguard","Platinum Bangle","Centurion"],["Sapphire Shield","Sapphire Ring","Sapphire Bracer","Sapphire Armlet","Sapphire Armguard","Sapphire Bangle","Echelon"],["Knight's Shield","Power Ring","Warrior's Bracer","Warrior's Armlet","Power Armguard","Power Bangle","Knight's Targe"],["Wizard Shield","Wizard Ring","Wizard Bracer","Wizard Armlet","Energy Armguard","Wizard Bangle","Wizard Targe"],["Elemental Shield","Elemental Ring","Elemental Bracer","Elemental Armlet","Elemental Armguard","Elemental Bangle","Elemental Targe"],["Savior Shield","Defending Ring","Defending Bracer","Defending Armlet","Low Risk","Savior Bangle","Reliant"],["Crimson Shield","Crimson Ring","Crimson Bracer","Crimson Armlet","Crimson Armguard","Crimson Bangle","Crimson Targe"],["Snow Shield","Snow Ring","Snow Bracer","Snow Armlet","Snow Armguard","Snow Bangle","Snow Targe"],["Ochre Shield","Ochre Ring","Ochre Bracer","Ochre Armlet","Ochre Armguard","Ochre Bangle","Ochre Targe"],["Cerulean Shield","Cerulean Ring","Cerulean Bracer","Cerulean Armlet","Cerulean Armguard","Cerulean Bangle","Cerulean Targe"],["Medical Shield","Medical Ring","Medical Bracer","Medical Armlet","Medical Armguard","Medical Bangle","Medical Targe"],["Lucid Shield","Lucid Ring","Lucid Bracer","Lucid Armlet","Lucid Armguard","Lucid Bangle","Lucid Targe"],["Serene Shield","Serene Ring","Serene Bracer","Serene Armlet","Serene Armguard","Serene Bangle","Dauntless"],["Light Shield","Light Ring","Light Bracer","Light Armlet","Light Armguard","Light Bangle","Light Targe"],["Soul Shield","Soul Ring","Soul Bracer","Soul Armlet","Soul Armguard","Soul Bangle","Soul Targe"],["Blessed Shield","Blessed Ring","Blessed Bracer","Blessed Armlet","Blessed Armguard","Blessed Bangle","Blessed Targe"],["Soft Shield","Soft Ring","Soft Bracer","Soft Armlet","Soft Armguard","Soft Bangle","Soft Targe"],["Serum Shield","Serum Ring","Serum Bracer","Serum Armlet","Serum Armguard","Serum Bangle","Serum Targe"],["Alert Shield","Alert Ring","Alert Bracer","Alert Armlet","Alert Armguard","Alert Bangle","Alert Targe"],["Echo Shield","Echo Ring","Echo Bracer","Echo Armlet","Echo Armguard","Echo Bangle","Echo Targe"],["Bright Shield","Bright Ring","Bright Bracer","Bright Armlet","Bright Armguard","Bright Bangle","Bright Targe"],["Red Shield","Red Ring","Red Bracer","Red Armlet","Red Armguard","Red Bangle","Red Targe"],["White Shield","White Ring","White Bracer","White Armlet","White Armguard","White Bangle","White Targe"],["Yellow Shield","Yellow Ring","Yellow Bracer","Yellow Armlet","Yellow Armguard","Yellow Bangle","Yellow Targe"],["Blue Shield","Blue Ring","Blue Bracer","Blue Armlet","Blue Armguard","Blue Bangle","Blue Targe"],["NulTide Shield","NulTide Ring","NulTide Bracer","NulTide Armlet","NulTide Armguard","NulTide Bangle","NulTide Targe"],["NulBlaze Shield","NulBlaze Ring","NulBlaze Bracer","NulBlaze Armlet","NulBlaze Armguard","NulBlaze Bangle","NulBlaze Targe"],["NulShock Shield","NulShock Ring","NulShock Bracer","NulShock Armlet","NulShock Armguard","NulShock Bangle","NulShock Targe"],["NulFrost Shield","NulFrost Ring","NulFrost Bracer","NulFrost Armlet","NulFrost Armguard","NulFrost Bangle","NulFrost Targe"],["Adept's Shield","Adept's Ring","Adept's Bracer","Adept's Armlet","Adept's Armguard","Adept's Bangle","Adept's Targe"],["Tetra Shield","Tetra Ring","Tetra Bracer","Tetra Armlet","Tetra Armguard","Tetra Bangle","Tetra Targe"],["Mythril Shield","Mythril Ring","Mythril Bracer","Mythril Armlet","Mythril Armguard","Mythril Bangle","Mythril Targe"],["Gold Shield","Gold Ring","Gold Bracer","Gold Armlet","Gold Guard","Gold Bangle","Gold Targe"],["Emerald Shield","Emerald Ring","Emerald Bracer","Emerald Armlet","Emerald Guard","Emerald Bangle","Emerald Targe"],["Soldier Shield","Soldier's Ring","Soldier's Bracer","Soldier's Armlet","Soldier's Guard","Vita Bangle","Soldier's Targe"],["Mage's Shield","Mage's Ring","Mage's Bracer","Mage's Armlet","Mage's Guard","Mage's Bangle","Mage's Targe"],["Silver Shield","Silver Ring","Silver Bracer","Silver Armlet","Silver Guard","Silver Bangle","Silver Targe"],["Onyx Shield","Onyx Ring","Onyx Bracer","Onyx Armlet","Onyx Armguard","Onyx Bangle","Onyx Targe"],["Sorcery Shield","Sorcery Ring","Sorcery Bracer","Sorcery Armlet","Sorcery Armguard","Sorcery Bangle","Sorcery Targe"],["Warrior's Shield","Tough Ring","Warrior's Bracer","Warrior's Armlet","Warrior's Armguard","Tough Bangle","Warrior's Targe"],["Glorious Shield","Glorious Ring","Glorious Bracer","Glorious Armlet","Glorious Armguard","Glorious Bangle","Glorious Targe"],["Metal Shield","Metal Ring","Metal Bracer","Metal Armlet","Metal Armguard","Metal Bangle","Metal Targe"],["Pearl Shield","Pearl Ring","Pearl Bracer","Pearl Armlet","Pearl Armguard","Pearl Bangle","Pearl Targe"],["Magic Shield","Magic Ring","Magic Bracer","Magic Armlet","Magic Armguard","Magic Bangle","Magic Targe"],["Seeker's Shield","Seeker's Ring","Seeker's Bracer","Seeker's Armlet","Seeker's Armguard","Seeker's Bangle","Seeker's Targe"],["Shield","Wide Ring","Guardian Bracer","Guardian Armlet","Guardian Armguard","Guardian Bangle","Guardian Targe"],["Buckler","Ring","Bracer","Armlet","Armguard","Bangle","Targe"]]}, categories={"elemental_strikes":[30,34,38,42],"status_strikes":[46,50,54,58,62,66,70,74],"status_touches":[47,51,55,59,63,67,71,75],"strength_bonuses":[98,99,100,101],"magic_bonuses":[102,103,104,105],"elemental_eaters":[33,37,41,45],"elemental_proofs":[32,36,40,44],"status_proofs":[48,52,56,60,64,68,72,76,78,80,82],"defense_bonuses":[106,107,108,109],"magic_def_bonuses":[110,111,112,113],"hp_bonuses":[114,115,116,117],"mp_bonuses":[118,119,120,121],"auto_statuses":[84,85,86,87,88],"elemental_sos_auto_statuses":[94,95,96,97],"status_soses":[89,90,91,92,93]};
+  function nameFor(character,kind,slots,abilities){
+    const has=id=>abilities.includes(id);
+    const count=k=>abilities.filter(id=>categories[k].includes(id)).length;
+    const elemental_strikes=count('elemental_strikes'), status_strikes=count('status_strikes'),
+      status_touches=count('status_touches'), strength_bonuses=count('strength_bonuses'),
+      magic_bonuses=count('magic_bonuses'), elemental_eaters=count('elemental_eaters'),
+      elemental_proofs=count('elemental_proofs'), status_proofs=count('status_proofs'),
+      defense_bonuses=count('defense_bonuses'), magic_def_bonuses=count('magic_def_bonuses'),
+      hp_bonuses=count('hp_bonuses'), mp_bonuses=count('mp_bonuses'),
+      auto_statuses=count('auto_statuses'), elemental_sos_auto_statuses=count('elemental_sos_auto_statuses'),
+      status_soses=count('status_soses'), counter=has(3)||has(4);
+    function weapon(){
+      if (has(122)) return 2;
+      if ((elemental_strikes === 4)) return 3;
+      if (has(25)) return 4;
+      if ((has(15) && has(19) && has(17))) return 5;
+      if ((has(15) && has(17))) return 6;
+      if ((has(14) && has(18))) return 7;
+      if (has(15)) return 8;
+      if (has(14)) return 9;
+      if (has(19)) return 10;
+      if (has(18)) return 11;
+      if (has(17)) return 12;
+      if (has(16)) return 13;
+      if (has(13)) return 14;
+      if ((status_strikes === 4)) return 15;
+      if ((strength_bonuses === 4)) return 16;
+      if ((magic_bonuses === 4)) return 17;
+      if ((has(6) && (magic_bonuses === 3))) return 18;
+      if (has(12)) return 19;
+      if (has(26)) return 20;
+      if ((elemental_strikes === 3)) return 21;
+      if ((status_strikes === 3)) return 22;
+      if ((has(5) && counter)) return 23;
+      if (counter) return 24;
+      if (has(5)) return 25;
+      if (has(6)) return 26;
+      if (has(7)) return 27;
+      if (has(1)) return 28;
+      if (has(2)) return 29;
+      if (has(46)) return 30;
+      if (has(74)) return 31;
+      if (has(54)) return 32;
+      if (has(58)) return 33;
+      if (has(62)) return 34;
+      if (has(66)) return 35;
+      if (has(70)) return 36;
+      if ((strength_bonuses === 3)) return 37;
+      if ((magic_bonuses === 3)) return 38;
+      if ((elemental_strikes === 2)) return 39;
+      if ((status_touches >= 2)) return 40;
+      if (has(47)) return 41;
+      if (has(75)) return 42;
+      if (has(55)) return 43;
+      if (has(59)) return 44;
+      if (has(63)) return 45;
+      if (has(67)) return 46;
+      if (has(71)) return 47;
+      if (has(0)) return 48;
+      if (has(30)) return 49;
+      if (has(34)) return 50;
+      if (has(38)) return 51;
+      if (has(42)) return 52;
+      if (has(124)) return 53;
+      if (has(125)) return 54;
+      if (has(126)) return 55;
+      if (has(127)) return 56;
+      if ((slots === 4)) return 57;
+      if (((strength_bonuses >= 1) && (magic_bonuses >= 1))) return 58;
+      if (((slots === 2) || (slots === 3))) return 59;
+      if ((has(104) || has(105))) return 60;
+      if ((has(100) || has(101))) return 61;
+      if (has(103)) return 62;
+      if (has(102)) return 63;
+      if (has(99)) return 64;
+      if (has(98)) return 65;
+      if (has(11)) return 66;
+      if ((slots === 1)) return 67;
+      return 67;
+    }
+    function armor(){
+      if ((has(23) && has(24))) return 0;
+      if (has(128)) return 1;
+      if (has(23)) return 2;
+      if (has(24)) return 3;
+      if ((elemental_eaters === 4)) return 4;
+      if ((elemental_proofs === 4)) return 5;
+      if ((has(84) && has(85) && has(88) && has(87))) return 6;
+      if ((has(8) && has(9) && has(10))) return 7;
+      if ((has(8) && has(9))) return 8;
+      if ((status_proofs === 4)) return 9;
+      if ((defense_bonuses === 4)) return 10;
+      if ((magic_def_bonuses === 4)) return 11;
+      if ((hp_bonuses === 4)) return 12;
+      if ((mp_bonuses === 4)) return 13;
+      if (has(22)) return 14;
+      if (has(21)) return 15;
+      if ((has(27) && has(28))) return 16;
+      if ((auto_statuses === 3)) return 17;
+      if ((elemental_eaters === 3)) return 18;
+      if (has(27)) return 19;
+      if (has(28)) return 20;
+      if (has(10)) return 21;
+      if (has(9)) return 22;
+      if ((elemental_sos_auto_statuses === 4)) return 23;
+      if ((status_soses === 4)) return 24;
+      if ((status_proofs === 3)) return 25;
+      if (has(29)) return 26;
+      if (has(8)) return 27;
+      if ((elemental_proofs === 3)) return 28;
+      if ((status_soses === 3)) return 29;
+      if ((auto_statuses === 2)) return 30;
+      if ((elemental_sos_auto_statuses === 2)) return 31;
+      if ((has(87) || has(92))) return 32;
+      if ((has(86) || has(91))) return 33;
+      if ((has(88) || has(93))) return 34;
+      if ((has(84) || has(89))) return 35;
+      if ((has(85) || has(90))) return 36;
+      if ((defense_bonuses === 3)) return 37;
+      if ((magic_def_bonuses === 3)) return 38;
+      if ((hp_bonuses === 3)) return 39;
+      if ((mp_bonuses === 3)) return 40;
+      if (((elemental_eaters + elemental_proofs) >= 2)) return 41;
+      if ((status_proofs === 2)) return 42;
+      if (has(33)) return 43;
+      if (has(37)) return 44;
+      if (has(41)) return 45;
+      if (has(45)) return 46;
+      if (has(82)) return 47;
+      if ((has(79) || has(78))) return 48;
+      if ((has(81) || has(80))) return 49;
+      if ((has(77) || has(76))) return 50;
+      if ((has(49) || has(48))) return 51;
+      if ((has(53) || has(52))) return 52;
+      if ((has(57) || has(56))) return 53;
+      if ((has(61) || has(60))) return 54;
+      if ((has(65) || has(64))) return 55;
+      if ((has(69) || has(68))) return 56;
+      if ((has(73) || has(72))) return 57;
+      if ((has(31) || has(32))) return 58;
+      if ((has(35) || has(36))) return 59;
+      if ((has(39) || has(40))) return 60;
+      if ((has(43) || has(44))) return 61;
+      if (has(94)) return 62;
+      if (has(97)) return 63;
+      if (has(96)) return 64;
+      if (has(95)) return 65;
+      if (((hp_bonuses === 2) && (mp_bonuses === 2))) return 66;
+      if ((slots === 4)) return 67;
+      if (((defense_bonuses >= 1) && (magic_def_bonuses >= 1))) return 68;
+      if ((defense_bonuses === 2)) return 69;
+      if ((magic_def_bonuses === 2)) return 70;
+      if ((hp_bonuses === 2)) return 71;
+      if ((mp_bonuses === 2)) return 72;
+      if ((has(108) || has(109))) return 73;
+      if ((has(112) || has(113))) return 74;
+      if ((has(120) || has(121))) return 75;
+      if ((has(116) || has(117))) return 76;
+      if ((slots === 3)) return 77;
+      if ((has(106) || has(107))) return 78;
+      if ((has(110) || has(111))) return 79;
+      if ((has(118) || has(119))) return 80;
+      if ((has(114) || has(115))) return 81;
+      if ((slots === 2)) return 82;
+      if ((slots === 1)) return 83;
+      return 83;
+    }
+    let index=kind==='weapon'?weapon():armor();
+    return names[kind==='weapon'?'weapon':'armor'][index][character];
+  }
+  root.SpiraGearNames={nameFor};
+})(globalThis);

@@ -43,7 +43,7 @@ $('abilityFilter').onkeydown=e=>{
 };
 function query(){
   let p=new URLSearchParams();
-  for(let k of ['q','kind','character','slots','empty','sort','killer'])p.set(k,$(k).value);
+  for(let k of ['q','gear','kind','character','slots','empty','sort','killer'])p.set(k,$(k).value);
   p.set('override',$('override').checked?'1':'0');
   p.set('include',$('include').checked?'1':'0');
   for(let a of chosen)p.append('ability',a);
@@ -117,6 +117,7 @@ function scheduleRefresh(){
 }
 $('filters').onsubmit=e=>{e.preventDefault();run()};
 $('q').addEventListener('input',scheduleRefresh);
+$('gear').addEventListener('input',scheduleRefresh);
 $('filters').addEventListener('change',e=>{
   if(e.target.matches('select, #party input, #override, #include'))scheduleRefresh();
 });
@@ -127,21 +128,21 @@ async function detail(el){
   try{
     let data=await get('/api/outcomes/'+id+'?'+lastQuery);
     let r=await get('/api/enemy/'+id);
-    let table=data.outcomes.map(o=>'<tr><td>'+esc(chars[o.character])+'</td><td>'+esc(o.kind)+'</td><td>'+o.slots+
+    let table=data.outcomes.map(o=>'<tr><td>'+esc(chars[o.character])+'</td><td>'+esc(o.gear_name)+'</td><td>'+esc(o.kind)+'</td><td>'+o.slots+
       '</td><td>'+esc(o.abilities.map(an).join(', ')||'No abilities')+
       (o.empty?' · '+o.empty+' empty':'')+'</td><td>'+pct(o.percent)+' <small>('+o.count+'/'+data.denominator+')</small></td><td>'+
       pct(o.of_drops)+'</td></tr>').join('');
-    let alternatives=(data.alternatives||[]).map(o=>'<tr><td>'+esc(chars[o.character])+'</td><td>'+esc(o.kind)+
+    let alternatives=(data.alternatives||[]).map(o=>'<tr><td>'+esc(chars[o.character])+'</td><td>'+esc(o.gear_name)+'</td><td>'+esc(o.kind)+
       '</td><td>'+o.slots+'</td><td>'+esc(o.abilities.map(an).join(', ')||'No abilities')+
       (o.empty?' · '+o.empty+' empty':'')+'</td></tr>').join('');
     box.innerHTML='<h3>Complete equipment outcomes</h3><p class="muted">Percentages per kill in the reference scenario. '+
       'Each row includes all abilities on that piece of equipment.</p>'+
-      (data.available?(table?'<div class="tablewrap"><table><thead><tr><th>Character</th><th>Type</th><th>Slots</th><th>Abilities</th><th>Per kill</th><th>Of all drops</th></tr></thead><tbody>'+table+'</tbody></table></div>':
+      (data.available?(table?'<div class="tablewrap"><table><thead><tr><th>Character</th><th>Gear name</th><th>Type</th><th>Slots</th><th>Abilities</th><th>Per kill</th><th>Of all drops</th></tr></thead><tbody>'+table+'</tbody></table></div>':
       '<p>No matching outcomes in this reference scenario. Other RNG histories may produce a match.</p>'):
       '<p>Select a killing character to calculate reference percentages.</p>')+
       (alternatives?'<details class="sub"><summary>Other pool-compatible combinations (unverified)</summary>'+
       '<p class="muted">These combinations were absent from the reference population. Reachability and probability remain unverified.</p>'+
-      '<div class="tablewrap"><table><thead><tr><th>Character</th><th>Type</th><th>Slots</th><th>Abilities</th></tr></thead><tbody>'+
+      '<div class="tablewrap"><table><thead><tr><th>Character</th><th>Gear name</th><th>Type</th><th>Slots</th><th>Abilities</th></tr></thead><tbody>'+
       alternatives+'</tbody></table></div></details>':'')+
       '<details class="sub"><summary>Source and raw pools</summary><p>'+esc(r.source)+' · Text index '+r.text_index+
       '</p><p>Formation references '+esc(r.formations.join(', ')||'None')+

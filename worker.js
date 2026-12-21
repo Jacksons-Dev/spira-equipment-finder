@@ -1,4 +1,4 @@
-importScripts('engine.js');
+importScripts('gear-names.js','engine.js');
 const ready=fetch(new URL('data/equipment.json',self.location.href)).then(r=>{
   if(!r.ok)throw Error('Equipment data could not be loaded');
   return r.json();

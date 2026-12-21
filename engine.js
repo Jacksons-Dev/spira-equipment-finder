@@ -31,6 +31,7 @@
     return population;
   }
   function create(data){
+    const gearName=o=>root.SpiraGearNames.nameFor(o.character,o.kind,o.slots,o.abilities);
     const groups=[];
     for(let a of data.abilities)groups[a.id]=a.group_id;
     const enemies=new Map(data.enemies.map(e=>[e.id,e]));
@@ -96,13 +97,14 @@
       return {party,killer:Number(q.get('killer')??0),override:q.get('override')==='1',
         char:Number(q.get('character')??-1),kind:q.get('kind')??'either',
         slots:Number(q.get('slots')??-1),empty:Number(q.get('empty')??-1),
-        required:q.getAll('ability').map(Number),term:(q.get('q')??'').toLowerCase(),
+        gear:(q.get('gear')??'').trim().toLowerCase(),required:q.getAll('ability').map(Number),term:(q.get('q')??'').toLowerCase(),
         order:q.get('sort')??'name',include:q.get('include')==='1'};
     }
     function matches(o,f,checkCharacter=true){
       return (!checkCharacter||f.char===-1||o.character===f.char)&&
         (f.kind==='either'||o.kind===f.kind)&&(f.slots===-1||o.slots===f.slots)&&
-        (f.empty===-1||o.empty===f.empty)&&f.required.every(a=>o.abilities.includes(a));
+        (f.empty===-1||o.empty===f.empty)&&f.required.every(a=>o.abilities.includes(a))&&
+        (!f.gear||gearName(o).toLowerCase().includes(f.gear));
     }
     const percent=n=>n*100/POPULATION;
     function search(q){
@@ -134,7 +136,7 @@
     function outcomes(e,q){
       let f=parse(q),counts=distribution(e,f.party,f.killer,f.override);
       let total=counts.reduce((n,o)=>n+o.count,0);
-      let rows=counts.filter(o=>matches(o,f)).map(o=>({...o,percent:percent(o.count),of_drops:total?o.count*100/total:0}));
+      let rows=counts.filter(o=>matches(o,f)).map(o=>({...o,gear_name:gearName(o),percent:percent(o.count),of_drops:total?o.count*100/total:0}));
       rows.sort((a,b)=>b.count-a.count||a.character-b.character||cmp(a.kind,b.kind)||a.slots-b.slots||cmp(a.abilities.join(','),b.abilities.join(',')));
       let alternatives=[];
       if(f.include){
@@ -142,7 +144,7 @@
         let owners=new Set([...f.party,...(f.killer>=0?[f.killer]:[])]);
         alternatives=candidates(e,owners).filter(o=>matches(o,f)&&!observed.has(key(o.character,o.kind,o.slots,o.abilities)));
       }
-      return {available:true,denominator:POPULATION,drop_count:total,outcomes:rows,alternatives};
+      return {available:true,denominator:POPULATION,drop_count:total,outcomes:rows,alternatives:alternatives.map(o=>({...o,gear_name:gearName(o)}))};
     }
     function enemy(e){
       return {...e,pools:e.pools.map(p=>({...p,slots:p.slots.map(raw=>({raw,ability:abilityId(raw)}))}))};
