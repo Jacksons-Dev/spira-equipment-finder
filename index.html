@@ -186,6 +186,7 @@ details.zone{border-color:#35495b;background:#161e27}
 .compare-actions[hidden]{display:none!important}
 .mobile-selected:empty,.mobile-pages:empty{display:none!important}
 </style>
+<link rel="stylesheet" href="steals.css">
 </head>
 <body>
 <div class="shell">
@@ -197,7 +198,8 @@ details.zone{border-color:#35495b;background:#161e27}
     <div class="rail-label">Workspace</div>
     <nav id="toolNav" aria-label="Workspace">
       <button id="eqtab" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></svg>Equipment</button>
-    </nav>
+    <button type="button" id="stealtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM8 9V5h8v4"/></svg>Steal Finder</button>
+      </nav>
     <div class="rail-footer"><span class="status-dot"></span>Local workspace<br><small>Read-only archive</small></div>
   </aside>
   <div class="workspace">
@@ -258,10 +260,36 @@ details.zone{border-color:#35495b;background:#161e27}
           </div>
         </div>
       </section>
+
+      <section id="steals" hidden>
+        <div class="page-heading"><div><div class="eyebrow">Challenge workspace</div>
+          <h1>Steal Finder</h1><p>Find items and review encounter strategies for your run.</p></div></div>
+        <div class="research-grid">
+          <button type="button" id="stealFilterToggle" class="steal-filter-toggle" aria-expanded="false" aria-controls="stealFilterPanel">Search filters</button>
+          <aside class="panel" id="stealFilterPanel">
+            <div class="panel-heading"><h2>Steal filters</h2></div>
+            <div class="filters-body">
+              <label class="field"><span>Item name</span><input id="stealItem" list="stealItems" placeholder="e.g. Smoke Bomb" value="Smoke Bomb"><datalist id="stealItems"></datalist></label>
+              <label class="field"><span>Enemy name</span><input id="stealEnemy" placeholder="Search enemies"></label>
+              <label class="field"><span>Zone</span><select id="stealZone"><option value="">All zones</option></select></label>
+              <label class="field"><span>Steal slot</span><select id="stealSlot"><option value="either">Normal or rare</option><option value="normal">Normal only</option><option value="rare">Rare only</option></select></label>
+              <button type="button" class="secondary" id="stealReset">Reset filters</button>
+              <p class="hint">Results update as you type.</p>
+            </div>
+          </aside>
+          <div class="results-pane">
+            <div class="section-heading"><h2>Steal sources</h2><span id="stealCount" aria-live="polite"></span></div>
+            <p class="results-note">Expand an enemy for recorded encounters and challenge strategy notes.</p>
+            <div id="stealResults"><p class="muted">Loading steal data...</p></div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 </div>
 <script src="offline.js?v=2"></script>
 <script src="app.js?v=2"></script>
+<script src="strategies.js"></script>
+<script src="steals.js"></script>
 </body>
 </html>
