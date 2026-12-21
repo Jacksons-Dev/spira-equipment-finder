@@ -1,0 +1,22 @@
+.farming-controls {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.farming-controls label {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.farming-controls select {width:auto;min-width:76px}
+.farming-controls .hint {flex:1;min-width:150px}
+.result-metric {display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.farm-estimate {color:var(--muted);font-size:11px;font-weight:400;line-height:1.4}
+.farm-estimate:empty {display:none}
+@media(max-width:720px) {
+  .farming-controls {padding:9px;gap:6px}
+  .farming-controls .hint {flex-basis:100%}
+  .farming-controls select {font-size:16px;min-height:40px}
+  .zone-enemies>details>summary {align-items:flex-start}
+  .result-metric {flex-shrink:0;max-width:58%}
+}
+
+.farming-explainer {margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+.farming-explainer summary {color:var(--accent);font-weight:600;cursor:pointer;display:list-item;list-style:disclosure-closed;padding:4px 0}
+.farming-explainer[open] summary {list-style:disclosure-open}
+.farming-explainer > div {border-left:2px solid var(--line);padding:2px 12px 4px;max-width:68ch}
+.farming-explainer table {border-collapse:collapse;width:100%;max-width:360px;font-variant-numeric:tabular-nums}
+.farming-explainer th,.farming-explainer td {text-align:left;padding:5px 9px;border-bottom:1px solid var(--line)}
+.farming-explainer th {color:var(--text)}

@@ -70,6 +70,19 @@ function pageControls(id,page,total,change){
     '<span>Page '+(page+1)+' of '+total+'</span><button type="button" data-step="1" '+(page===total-1?'disabled':'')+'>Next</button>':'';
   el.onclick=e=>{let b=e.target.closest('[data-step]');if(b&&!b.disabled)change(page+Number(b.dataset.step))};
 }
+function farmingText(percent){
+  const estimate=SpiraFarming.estimate(percent/100,Number($('farmingConfidence').value));
+  if(!estimate)return 'Farming estimate unavailable';
+  const average=Math.ceil(estimate.average).toLocaleString();
+  const required=estimate.required.toLocaleString();
+  const confidence=Math.round(Number($('farmingConfidence').value)*100);
+  return 'Avg '+average+' kills | '+required+' kills for '+confidence+'%';
+}
+$('farmingConfidence').addEventListener('change',()=>{
+  document.querySelectorAll('[data-farm-percent]').forEach(el=>{
+    el.textContent=farmingText(Number(el.dataset.farmPercent));
+  });
+});
 function renderResults(){
     let rows=lastRows;
     const enemyCard=r=>{
@@ -77,7 +90,8 @@ function renderResults(){
         .map(([c,v])=>esc(chars[c])+' '+pct(v)).join(' · ');
       return '<details data-id="'+r.id+'"><summary><span class="enemy-name">'+esc(r.name)+
         ' <small class="enemy-id">#'+r.id+'</small></span><span class="result-metric">'+
-        pct(r.matching_percent)+' <span class="metric-caption">per kill</span></span></summary>'+
+        '<span>'+pct(r.matching_percent)+' <span class="metric-caption">per kill</span></span>'+
+        '<span class="farm-estimate" data-farm-percent="'+r.matching_percent+'">'+farmingText(r.matching_percent)+'</span></span></summary>'+
         '<div class="sub"><span class="tag">Reference scenario</span><p>Any character '+pct(r.any_percent)+
         ' · Selected character '+pct(r.matching_percent)+' · Base drop '+pct(r.base_percent)+'</p>'+
         (per?'<p>'+per+'</p>':'')+'<div class="detail"></div></div></details>';

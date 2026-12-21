@@ -188,6 +188,7 @@ details.zone{border-color:#35495b;background:#161e27}
 </style>
 <link rel="stylesheet" href="steals.css">
 <link rel="stylesheet" href="capture.css">
+<link rel="stylesheet" href="farming.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -211,7 +212,7 @@ details.zone{border-color:#35495b;background:#161e27}
       <section id="equipment">
         <div class="page-heading">
           <div><div class="eyebrow">Equipment database</div><h1>Equipment search</h1><p>Explore enemy drops and compare outcomes by zone.</p></div>
-          <details class="reference"><summary>Probability reference</summary><p>Percentages use 4,096 equally weighted cases from 256 HD startup seeds and 16 aligned prior stream advances. Two item checks precede equipment generation. Results may differ from your save or battle history.</p></details>
+          <details class="reference"><summary>Probability reference</summary><p>Percentages use 4,096 equally weighted cases from 256 HD startup seeds and 16 aligned prior stream advances. Two item checks precede equipment generation. Farming estimates assume independent kills with a constant matching chance. Actual RNG and battle history can differ.</p></details>
         </div>
         <div class="research-grid">
           <div class="panel" id="filterPanel">
@@ -226,7 +227,7 @@ details.zone{border-color:#35495b;background:#161e27}
                 <label class="field"><span>Total slots</span><select id="slots"><option value="-1">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
                 <label class="field"><span>Empty slots</span><select id="empty"><option value="-1">Any</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
               </div>
-              <label class="field"><span>Sort within zones</span><select id="sort"><option value="name">Name</option><option value="id">Internal ID</option><option value="threshold">Drop threshold</option><option value="probability">Matching probability</option></select></label>
+              <label class="field"><span>Sort within zones</span><select id="sort"><option value="name">Name</option><option value="id">Internal ID</option><option value="threshold">Drop threshold</option><option value="probability">Best farming chance</option></select></label>
               <fieldset><legend>Required abilities</legend>
                 <input id="abilityFilter" placeholder="Find an ability" aria-label="Find an ability">
                 <div class="hint">Typing filters results immediately. Select abilities to require all of them, or press Enter on an exact name.</div>
@@ -253,6 +254,32 @@ details.zone{border-color:#35495b;background:#161e27}
             <div id="mobileSelected" class="mobile-only mobile-selected"></div>
             <div class="section-heading"><h2>Results by zone</h2><span id="count" aria-live="polite"></span></div>
             <p class="results-note">Approximate story order · Enemies may appear in multiple zones.</p>
+            <div class="farming-controls">
+              <label for="farmingConfidence">Farming confidence
+                <select id="farmingConfidence"><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option><option value="0.99">99%</option></select>
+              </label>
+              <span class="hint">Estimates assume independent kills at the reference drop rate.</span>
+            </div>
+            <details class="farming-explainer">
+              <summary>How does farming confidence work?</summary>
+              <div>
+                <p><strong>Confidence is the estimated chance of getting at least one matching drop after the stated number of kills.</strong> Your chance on each kill stays the same in this model.</p>
+                <p>For example, if the matching drop chance is 5% per kill, the confidence targets are</p>
+                <table>
+                  <thead><tr><th scope="col">Confidence</th><th scope="col">Kills needed</th></tr></thead>
+                  <tbody>
+                    <tr><td>50%</td><td>14</td></tr>
+                    <tr><td>75%</td><td>28</td></tr>
+                    <tr><td>90%</td><td>45</td></tr>
+                    <tr><td>95%</td><td>59</td></tr>
+                    <tr><td>99%</td><td>90</td></tr>
+                  </tbody>
+                </table>
+                <p>At 90%, about 10 in 100 comparable farming sessions would still have no matching drop. More confidence takes more kills, and no finite number guarantees a drop when the chance is below 100%.</p>
+                <p><strong>Average kills</strong> is the long-run mean waiting time, calculated as 1 divided by the matching chance. The display rounds up to a whole kill. At 5%, the average is 20 kills.</p>
+                <p>The estimates assume independent kills with a constant chance. Actual RNG and your save history can differ. Story bosses may only be fought once, and reloading can repeat the same RNG outcome.</p>
+              </div>
+            </details>
             <div class="compare-actions" aria-label="Zone display controls">
               <button type="button" id="expandZones">Expand visible zones</button>
               <button type="button" id="collapseZones">Collapse all</button>
@@ -314,7 +341,8 @@ details.zone{border-color:#35495b;background:#161e27}
   </div>
 </div>
 <script src="offline.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="farming.js"></script>
+<script src="app.js?v=3"></script>
 <script src="strategies.js"></script>
 <script src="steals.js"></script>
 <script src="capture.js"></script>
