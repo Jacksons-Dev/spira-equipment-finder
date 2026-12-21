@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spira Research</title>
+<style>
+:root{color-scheme:dark;--bg:#10151b;--rail:#151b22;--surface:#19212a;--surface2:#202a34;--line:#303b46;--text:#e5ebf1;--muted:#9caab8;--faint:#748392;--accent:#74c9c1;--accentbg:#193b3c;--focus:#91dfd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,input[type=checkbox]{cursor:pointer}
+button,input,select{border:1px solid var(--line);border-radius:6px;background:var(--surface2)}
+button{padding:8px 12px}
+button:hover{border-color:var(--faint)}
+input:not([type=checkbox]),select{width:100%;min-width:0;padding:9px 10px;min-height:38px}
+input::placeholder{color:var(--faint)}
+input[type=checkbox]{accent-color:var(--accent);margin:0;width:15px;height:15px;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+small,.muted{color:var(--muted)}
+.hidden{display:none!important}
+.shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 5px 29px;border-bottom:1px solid var(--line)}
+.mark{width:38px;height:38px;flex:none;color:var(--accent)}
+.brand-name{font-size:17px;font-weight:650;letter-spacing:-.04em;line-height:1.2}
+.brand small{display:block;font-size:11px;margin-top:3px}
+.rail-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.rail-label{margin:25px 10px 9px}
+nav{display:grid;gap:4px}
+nav button{display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:1px solid transparent;padding:10px;color:var(--muted);font-weight:550}
+nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+nav button.active{color:var(--accent);background:var(--accentbg);border-color:#295050}
+nav button:hover{color:var(--text)}
+.rail-footer{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px}
+.workspace{min-width:0}
+.topbar{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 28px;color:var(--muted);font-size:12px}
+.topbar strong{color:var(--text);font-weight:550}
+.topbar .edition{letter-spacing:.07em;font-size:10px;text-transform:uppercase}
+main{padding:26px 28px 40px;max-width:1800px;margin:auto}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.page-heading h1{font-size:30px;letter-spacing:-.045em;line-height:1.2;font-weight:650;margin:3px 0 5px}
+.page-heading p{color:var(--muted);font-size:14px}
+.reference{position:relative;font-size:12px;color:var(--muted);flex:none;max-width:310px}
+.reference summary{border:1px solid var(--line);border-radius:6px;padding:7px 10px;list-style:none;color:var(--muted);background:var(--surface)}
+.reference summary:before{content:'ⓘ';margin-right:7px;color:var(--accent)}
+.reference[open] p{position:absolute;right:0;z-index:3;top:38px;width:290px;background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:12px;box-shadow:0 8px 24px #0005}
+.research-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.panel-heading{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-heading h2,.section-heading h2{font-size:16px;font-weight:650;letter-spacing:-.02em}
+.filters-body{padding:15px;display:grid;gap:15px}
+.field{display:grid;gap:5px;min-width:0}
+.field>span, .field-label{font-size:12px;font-weight:600;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+fieldset{margin:0;padding:13px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+legend{float:left;width:100%;font-size:13px;font-weight:650;padding:0;margin-bottom:9px}
+fieldset:after{content:"";display:block;clear:both}
+fieldset> *{clear:both}
+.hint{font-size:11px;color:var(--muted);line-height:1.45}
+#abilityFilter{margin-bottom:5px}
+#selected{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:4px;color:var(--accent);background:var(--accentbg);border:1px solid #315756;border-radius:5px;padding:2px 6px;font-size:12px}
+.remove-ability{border:0;background:transparent;color:inherit;padding:0 3px;font-size:16px;line-height:1}
+.clear-abilities{border:0;background:transparent;color:var(--muted);font-size:11px;padding:3px 5px}
+.abilitylist{max-height:155px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:8px;padding:4px;scrollbar-width:thin}
+.abilitylist label,.check{display:flex;align-items:center;gap:8px;color:var(--text);font-size:12px}
+.abilitylist label{padding:5px 6px;border-radius:4px}
+.abilitylist label:hover{background:var(--surface2)}
+#party{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.check{font-weight:400;line-height:1.4}
+.filters-body fieldset .field{margin:10px 0 5px}
+.actions{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#102526;font-weight:700;flex:1}
+.primary:hover{background:#91dfd6;border-color:#91dfd6}
+.secondary{background:transparent;color:var(--muted)}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px}
+#count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.results-note{font-size:12px;color:var(--muted);margin-bottom:14px}
+details.zone{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:8px;overflow:hidden}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.zone>summary,.zone-enemies>details>summary,#ailist>details>summary{display:flex;align-items:center;gap:10px}
+.zone>summary{padding:12px 14px;font-weight:650;font-size:15px}
+.zone>summary:before,.zone-enemies>details>summary:before,#ailist>details>summary:before{content:'';width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);flex:none;margin-right:3px}
+.zone[open]>summary:before,.zone-enemies>details[open]>summary:before,#ailist>details[open]>summary:before{transform:rotate(45deg)}
+.zone[open]>summary{border-bottom:1px solid var(--line);background:var(--surface2)}
+.zone>summary small{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted)}
+.zone-enemies>details{border-bottom:1px solid var(--line)}
+.zone-enemies>details:last-child{border-bottom:0}
+.zone-enemies>details>summary{padding:11px 15px 11px 20px;min-height:45px}
+.zone-enemies>details>summary:hover,#ailist>details>summary:hover{background:var(--surface2)}
+.enemy-name{font-weight:600}
+.enemy-id{font-size:11px;color:var(--faint)}
+.result-metric{margin-left:auto;color:var(--accent);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric-caption{font-size:10px;font-weight:400;color:var(--muted)}
+.sub,.detail{padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.sub p,.detail p{margin:6px 0;font-size:12px;color:var(--muted)}
+.sub .detail{margin:10px -16px -12px}
+.detail h3{font-size:14px;margin:0 0 6px}
+.detail .sub{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:10px 0 0;padding:10px}
+.detail .sub summary{font-weight:600;color:var(--muted)}
+.zone>.muted{padding:10px 16px}
+.tablewrap{overflow-x:auto;margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--muted);font-size:11px;font-weight:600}
+td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border:1px solid var(--line);border-radius:6px;max-height:420px;overflow:auto;font:12px/1.5 Consolas,monospace}
+a{color:var(--accent)}
+.warn{background:#392e20;border:1px solid #705c34;padding:12px;border-radius:6px;color:#f4d69d;margin-bottom:16px}
+#ailist{margin-top:14px}
+#ailist>details{border:1px solid var(--line);border-radius:7px;background:var(--surface);margin-bottom:7px;overflow:hidden}
+#ailist>details>summary{padding:12px 15px;font-weight:600}
+#ailist>details>summary small{font-weight:400;margin-left:auto}
+#ai .panel{max-width:460px;padding:15px}
+.empty-state{padding:18px;color:var(--muted)}
+@media(min-width:1500px){.shell{grid-template-columns:228px minmax(0,1fr)}.research-grid{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:1050px){.shell{grid-template-columns:175px minmax(0,1fr)}.rail{padding:20px 10px}.brand-name{font-size:15px}.mark{width:30px;height:30px}.research-grid{grid-template-columns:235px minmax(0,1fr);gap:14px}main{padding:22px 18px}.topbar{padding:0 18px}}
+@media(max-width:800px){.shell{display:block}.rail{position:static;height:auto;padding:10px 14px;flex-direction:row;align-items:center;gap:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0;border:0}.brand small,.rail-label,.rail-footer{display:none}nav{display:flex;gap:3px}nav button{padding:7px;font-size:12px}.topbar{height:38px}.research-grid{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:620px){.research-grid{display:block}.results-pane{margin-top:20px}.page-heading{flex-wrap:wrap}.reference[open] p{left:0;right:auto}.topbar .edition{display:none}.rail{flex-wrap:wrap}.metric-caption{display:none}main{padding:18px 12px}}
+.mobile-only{display:none!important}
+@media(max-width:720px){
+  .mobile-only{display:initial!important}
+  .rail{position:sticky;top:0;z-index:5;justify-content:space-between;flex-wrap:nowrap;background:var(--rail);min-height:54px}
+  .rail .brand{gap:8px}.rail .mark{width:28px;height:28px}
+  .rail nav{display:none;position:absolute;right:12px;top:49px;min-width:170px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0006}
+  .rail.nav-open nav{display:grid}
+  .menu-toggle{background:transparent;padding:6px 10px}
+  .topbar{display:none}
+  main{padding:16px 12px 28px}
+  .page-heading{margin-bottom:16px;gap:8px}
+  .page-heading h1{font-size:24px;overflow-wrap:anywhere}
+  .page-heading p{font-size:13px}
+  .reference{max-width:100%}.reference[open] p{left:0;right:auto;max-width:calc(100vw - 24px)}
+  .research-grid{display:block}
+  .results-pane{margin-top:0}
+  .mobile-toolbar{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:12px}
+  .mobile-toolbar button{min-height:42px}
+  .mobile-toolbar select{min-height:42px}
+  .mobile-selected{display:flex!important;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  #filterPanel{display:none}
+  body.filters-open{overflow:hidden}
+  body.filters-open #filterPanel{display:block;position:fixed;inset:0;z-index:20;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0)}
+  #filterPanel .panel-heading{position:sticky;top:0;background:var(--surface);z-index:2}
+  #filterPanel .filters-body{padding:14px 16px;gap:14px}
+  #filterPanel input:not([type=checkbox]),#filterPanel select{font-size:16px;min-height:44px}
+  #filterPanel .check,#filterPanel .abilitylist label{min-height:36px}
+  #filterPanel .abilitylist{max-height:180px}
+  .mobile-filter-footer{display:block!important;position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0))}
+  .mobile-filter-footer button{width:100%;min-height:44px}
+  .section-heading{flex-wrap:wrap;gap:3px}
+  .zone>summary,.zone-enemies>details>summary{padding:11px 10px;min-height:44px}
+  .zone{scroll-margin-top:65px}
+  .zone>summary small{white-space:nowrap}
+  .enemy-name{min-width:0;overflow-wrap:anywhere}
+  .result-metric{font-size:12px}
+  .sub,.detail{padding:10px}
+  .sub .detail{margin:8px -10px -10px}
+  .tablewrap{overflow:visible}
+  .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+  .tablewrap thead{display:none}
+  .tablewrap tr{border:1px solid var(--line);border-radius:7px;background:var(--surface);padding:8px 10px;margin:7px 0}
+  .tablewrap td{display:grid;grid-template-columns:minmax(65px,32%) minmax(0,1fr);gap:8px;padding:4px 0;border:0;white-space:normal!important;overflow-wrap:anywhere}
+  .tablewrap td:before{content:attr(data-label);color:var(--muted);font-size:11px;font-weight:600}
+  .tablewrap tr.mobile-row-hidden{display:none}
+  .mobile-pages{display:flex!important;justify-content:space-between;align-items:center;gap:6px;margin:12px 0;color:var(--muted);font-size:12px}
+  .mobile-pages button{min-height:40px;padding:6px 10px}
+  .mobile-pages button:disabled{opacity:.4;cursor:default}
+  #ai .panel input{font-size:16px}
+}
+/* Separate the zone layer from its enemy records. */
+details.zone{border-color:#35495b;background:#161e27}
+.zone>summary,.zone[open]>summary{background:#26394a;color:#dbeeff;border-bottom:1px solid #35495b;box-shadow:inset 3px 0 #69b8c2}
+.zone>summary:hover{background:#2d4356}
+.zone>summary small{color:#b0c5d6}
+.zone-enemies>details{background:#171f28}
+.zone-enemies>details>summary{color:#e5ebf1}
+.zone-enemies>details>summary:hover,.zone-enemies>details[open]>summary{background:#202c37}
+.zone-enemies>details>summary:before{border-color:#8395a5}
+.compare-actions{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.compare-actions button{font-size:11px;padding:4px 8px;background:transparent;color:var(--muted)}
+.compare-actions button:hover{color:var(--text)}
+.compare-actions[hidden]{display:none!important}
+.mobile-selected:empty,.mobile-pages:empty{display:none!important}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 37 12v16L20 38 3 28V12L20 2Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 15 12 7 12-7M8 21l12 7 12-7M20 8v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">Spira Research</div><small>FFX HD workspace</small></div>
+    </div>
+    <div class="rail-label">Workspace</div>
+    <nav id="toolNav" aria-label="Workspace">
+      <button id="eqtab" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></svg>Equipment</button>
+    </nav>
+    <div class="rail-footer"><span class="status-dot"></span>Local workspace<br><small>Read-only archive</small></div>
+  </aside>
+  <div class="workspace">
+    <div class="topbar"><span>Research &nbsp; / &nbsp; <strong id="breadcrumb">Equipment</strong></span><span class="edition">Final Fantasy X · HD Remaster</span></div>
+    <main>
+      <div id="connectionWarning" class="warn hidden" role="alert"></div>
+      <section id="equipment">
+        <div class="page-heading">
+          <div><div class="eyebrow">Equipment database</div><h1>Equipment search</h1><p>Explore enemy drops and compare outcomes by zone.</p></div>
+          <details class="reference"><summary>Probability reference</summary><p>Percentages use 4,096 equally weighted cases from 256 HD startup seeds and 16 aligned prior stream advances. Two item checks precede equipment generation. Results may differ from your save or battle history.</p></details>
+        </div>
+        <div class="research-grid">
+          <div class="panel" id="filterPanel">
+            <div class="panel-heading"><h2>Search filters</h2><button type="button" id="closeFilters" class="mobile-only secondary" aria-label="Close filters">Close</button></div>
+            <form id="filters" class="filters-body">
+              <div class="actions"><button type="button" id="reset" class="secondary">Reset filters</button><span class="hint">Results update automatically</span></div>
+              <label class="field"><span>Enemy name or ID</span><input id="q" placeholder="Search enemies"></label>
+              <label class="field"><span>Equipment type</span><select id="kind"><option value="either">Either</option><option value="weapon">Weapon</option><option value="armour">Armour</option></select></label>
+              <label class="field"><span>Character</span><select id="character"><option value="-1">Any character</option><option value="0">Tidus</option><option value="1">Yuna</option><option value="2">Auron</option><option value="3">Kimahri</option><option value="4">Wakka</option><option value="5">Lulu</option><option value="6">Rikku</option></select></label>
+              <div class="pair">
+                <label class="field"><span>Total slots</span><select id="slots"><option value="-1">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+                <label class="field"><span>Empty slots</span><select id="empty"><option value="-1">Any</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+              </div>
+              <label class="field"><span>Sort within zones</span><select id="sort"><option value="name">Name</option><option value="id">Internal ID</option><option value="threshold">Drop threshold</option><option value="probability">Matching probability</option></select></label>
+              <fieldset><legend>Required abilities</legend>
+                <input id="abilityFilter" placeholder="Find an ability" aria-label="Find an ability">
+                <div class="hint">All selected abilities must be present. Press Enter on an exact name to select it.</div>
+                <div id="selected"></div><div id="abilities" class="abilitylist"></div>
+              </fieldset>
+              <fieldset><legend>Gameplay conditions</legend>
+                <div id="party">
+                  <label class="check"><input type="checkbox" value="0" checked>Tidus</label><label class="check"><input type="checkbox" value="1" checked>Yuna</label><label class="check"><input type="checkbox" value="2" checked>Auron</label><label class="check"><input type="checkbox" value="3" checked>Kimahri</label><label class="check"><input type="checkbox" value="4" checked>Wakka</label><label class="check"><input type="checkbox" value="5" checked>Lulu</label><label class="check"><input type="checkbox" value="6" checked>Rikku</label>
+                </div>
+                <label class="field"><span>Killing character</span><select id="killer"><option value="0" selected>Tidus</option><option value="1">Yuna</option><option value="2">Auron</option><option value="3">Kimahri</option><option value="4">Wakka</option><option value="5">Lulu</option><option value="6">Rikku</option></select></label>
+                <div class="hint">Party and killer affect equipment recipients.</div>
+                <label class="check"><input type="checkbox" id="override">Global drop override</label>
+                <div class="hint">Runtime activation is unresolved.</div>
+              </fieldset>
+              <label class="check"><input type="checkbox" id="include">Include unverified pool alternatives</label>
+            </form>
+            <div class="mobile-only mobile-filter-footer"><button type="button" id="showResults" class="primary">Show results</button></div>
+          </div>
+          <div class="results-pane">
+            <div class="mobile-only mobile-toolbar">
+              <button type="button" id="openFilters">Filters</button>
+              <select id="jumpZone" aria-label="Jump to zone"><option value="">Jump to zone</option></select>
+            </div>
+            <div id="mobileSelected" class="mobile-only mobile-selected"></div>
+            <div class="section-heading"><h2>Results by zone</h2><span id="count" aria-live="polite"></span></div>
+            <p class="results-note">Approximate story order · Enemies may appear in multiple zones.</p>
+            <div class="compare-actions" aria-label="Zone display controls">
+              <button type="button" id="expandZones">Expand visible zones</button>
+              <button type="button" id="collapseZones">Collapse all</button>
+            </div>
+            <div id="results"></div>
+            <div id="zonePages" class="mobile-only mobile-pages"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="offline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
