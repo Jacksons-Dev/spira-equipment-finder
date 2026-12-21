@@ -1,43 +1,62 @@
 # Spira Equipment Finder
 
-A standalone, browser-based Final Fantasy X equipment research tool.
-Searches, zone grouping and reference-scenario probabilities run locally in
-the visitor's browser using the packaged equipment data. A Web Worker keeps
-calculations off the interface thread.
+Find equipment drops in Final Fantasy X HD Remaster. Search for abilities,
+compare enemies by zone and inspect complete equipment combinations.
 
-## Publish on GitHub Pages
+## Find equipment
 
-1. Create a public GitHub repository named `spira-equipment-finder` using a
-   free GitHub account.
-2. Upload the **contents** of this folder to the repository root. Keep the
-   `data` folder alongside `index.html`. Include `.nojekyll` if your upload
-   method supports hidden files.
-3. Commit the files to `main`.
-4. Open **Settings → Pages**. Under **Build and deployment**, select
-   **Deploy from a branch**, then `main` and `/(root)`. Save.
-5. Visit the URL shown in Pages settings. It will normally be
-   `https://YOUR-USERNAME.github.io/spira-equipment-finder/`.
+1. Open the **Equipment search** page.
+2. Under **Required abilities**, type an ability name and select its checkbox.
+   You can also press Enter after typing an exact name. Spaces are ignored,
+   so `lightning strike` finds Lightningstrike.
+3. Select more abilities to find equipment containing **all** of them.
+4. Use the other filters to narrow results by enemy, equipment type,
+   character, total slots or empty slots.
+5. Results update automatically. Use the × on a selected ability to remove
+   it, **Clear all** to remove all abilities, or **Reset filters** to start over.
 
-GitHub Pages is public. Review the game-derived names and equipment data
-before publishing. The original game archive, extracted game files and
-Python backend are not included.
+## Browse zones and enemies
 
-## Local preview
+Results appear in approximate story order. Open a zone to see its matching
+enemies. Several zones can stay open for comparison. **Expand visible zones**
+opens the current set, and **Collapse all** closes them.
 
-Serve this folder through any static HTTP server. For example, from its
-directory run `python -m http.server 8000` and open
-`http://localhost:8000/`. Opening index.html directly as a file may prevent
-the browser from loading the worker or data.
+Open an enemy to see its reference-scenario drop percentage and complete
+equipment outcomes, including abilities that can appear together. An enemy
+may appear in more than one zone. **Location unverified** contains enemies
+without a mapped field encounter, which may include scripted or test battles.
 
-## Probability scope
+## Understand the percentages
 
-Percentages reproduce the local application's defined 4,096-case reference
-scenario. They depend on synthetic aligned RNG histories and do not predict
-the RNG state of a particular save. Zone associations do not establish
-story-dependent accessibility.
+- **Per kill** includes the possibility that no equipment drops.
+- **Of all drops** is the share of equipment drops represented by that outcome.
+- **Selected character** applies the character filter. **Any character** ignores
+  that filter while keeping the other equipment requirements.
+- **Base drop** is the equipment-drop rate in the reference scenario before
+  applying the equipment filters.
 
-## Credits
+The percentages use a defined 4,096-case reference scenario. They are useful
+for comparison and can differ from your actual save or battle history. Open
+**Probability reference** for more detail.
 
-Research references include FFXDataParser and FFX-RNG-tracker. Their license
-notices are in `licenses/`. Final Fantasy X and its game data belong to
-their respective rights holders. This is an unofficial fan research tool.
+## Gameplay conditions
+
+Select the party members and killing character that match your situation.
+These settings affect who can receive equipment. The global drop override is
+an experimental setting whose runtime activation is unresolved.
+
+**Include unverified pool alternatives** shows combinations allowed by the
+equipment pools that did not appear in the reference scenario. Their
+reachability and probability remain unverified.
+
+## Using a phone
+
+Tap **Filters** to change your search, then **Show results** to return.
+Use **Jump to zone** or the page controls to browse zones. Equipment outcomes
+are shown as cards, with page controls for longer lists.
+
+## About
+
+Spira Equipment Finder is an unofficial fan research tool. Final Fantasy X and
+its game data belong to their respective rights holders. Zone associations
+come from encounter tables, and access may depend on story progress.
