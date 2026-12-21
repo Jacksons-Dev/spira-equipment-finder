@@ -92,13 +92,13 @@
             '<p>Capture advice has not been reviewed for this fiend yet.</p><a href="https://www.supercheats.com/playstation2/walkthroughs/finalfantasyx-walkthrough20.txt" target="_blank" rel="noopener noreferrer">Read the source guide</a>';
           return '<article class="capture-entry"><div class="capture-row '+(n===target?'complete':'')+'"><strong>'+escape(f.name)+'</strong>'+
 
-            '<div class="capture-controls"><button type="button" data-id="'+f.id+'" data-step="-1" aria-label="Remove one '+escape(f.name)+' capture" '+(n===0?'disabled':'')+'>âˆ’</button>'+
+            '<div class="capture-controls"><button type="button" data-id="'+f.id+'" data-step="-1" aria-label="Remove one '+escape(f.name)+' capture" '+(n===0?'disabled':'')+'>&minus;</button>'+
 
             '<span aria-label="'+n+' of '+target+' captures">'+n+' / '+target+'</span>'+
 
             '<button type="button" data-id="'+f.id+'" data-step="1" aria-label="Add one '+escape(f.name)+' capture" '+(n===target?'disabled':'')+'>+</button></div></div>'+
 
-            '<details class="capture-advice" data-fiend="'+escape(f.id)+'" '+(openAdvice.has(f.id)?'open':'')+'><summary>Capture strategy'+(a?'':' · Unreviewed')+'</summary><div>'+advice+'</div></details></article>';
+            '<details class="capture-advice" data-fiend="'+escape(f.id)+'" '+(openAdvice.has(f.id)?'open':'')+'><summary>Capture strategy'+(a?'':' &middot; Unreviewed')+'</summary><div>'+advice+'</div></details></article>';
 
         }).join('')+'</div></details>';
 
