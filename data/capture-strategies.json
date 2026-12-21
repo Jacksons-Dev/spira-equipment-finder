@@ -1,0 +1,507 @@
+{
+  "skoll": {
+    "summary": "Use Sleeping Powder on the group, then finish Skoll with a capture weapon. Auron is suggested in the guide.",
+    "sourceLine": 2985,
+    "example": "2 Nebiros + Skoll + Mech Scouter"
+  },
+  "flame-flan": {
+    "summary": "Sleep the group. Silence the Flan when it wakes, then use controlled damage or poison. Remove poison before its next tick could kill it.",
+    "sourceLine": 2990,
+    "example": "Skoll + Flame Flan + Mech Scouter"
+  },
+  "malboro": {
+    "summary": "Plan for Bad Breath and count targeting actions. Haste the finisher and track damage carefully. The guide warns that fire attacks can advance the targeting count faster.",
+    "sourceLine": 3000,
+    "example": "Malboro"
+  },
+  "coeurl": {
+    "summary": "Use Dream Powder to control the group. Poison can reduce HP while it sleeps. Remove poison before the final hit and finish with a capture weapon.",
+    "sourceLine": 3021,
+    "example": "2 Coeurl"
+  },
+  "chimera-brain": {
+    "summary": "High risk even with a pre-emptive turn. Use blind and silence to control the pair, track poison damage and remove it before it kills the target. Leave if control fails.",
+    "sourceLine": 3042,
+    "example": "2 Chimera Brain"
+  },
+  "anacondaur": {
+    "summary": "Sleep both targets, then poison to lower HP. Watch each tick and cure poison before the final capture.",
+    "sourceLine": 3070,
+    "example": "2 Anacondaur"
+  },
+  "nebiros": {
+    "summary": "Silence the Flan and control Shred with blind. Handle the fast Nebiros with Wakka or Auron, using controlled damage before the capture.",
+    "sourceLine": 3079,
+    "example": "Nebiros + Shred + Flame Flan"
+  },
+  "ogre": {
+    "summary": "Sleep the encounter, capture the Skolls first, then poison the Ogre. Remove poison when its next tick could finish it.",
+    "sourceLine": 3093,
+    "example": "Ogre + 2 Skoll"
+  },
+  "chimera": {
+    "summary": "Use poison and silence to manage the Chimera. Track the attack pattern and poison ticks; finish with a capture weapon once HP is low.",
+    "sourceLine": 3212,
+    "example": "Chimera"
+  },
+  "xiphos": {
+    "summary": "The guide recommends slow and blind. Sleep and poison are unreliable here. Prefer a lone encounter to the mixed Wasp formation.",
+    "sourceLine": 3220,
+    "example": "Xiphos"
+  },
+  "wasp": {
+    "summary": "Remove the Xiphos if necessary. Use a controlled spell and Lancet to lower Wasp HP, then finish with Wakka. Avoid broad damage that kills the targets.",
+    "sourceLine": 3225,
+    "example": "Xiphos + 2 Wasp"
+  },
+  "iguion": {
+    "summary": "In the mixed formation, weaken the group with a grenade and finish Iguion with Wakka if it survives. Check HP first because damage varies.",
+    "sourceLine": 3231,
+    "example": "Iguion + Murussu + Blue Element"
+  },
+  "murussu": {
+    "summary": "After controlling the group, lower Murussu with suitable magic or items and finish with Auron. Keep the Blue Element silenced.",
+    "sourceLine": 3231,
+    "example": "Iguion + Murussu + Blue Element"
+  },
+  "blue-element": {
+    "summary": "Silence it before preparing the capture. Use lightning damage in small steps and finish with Auron.",
+    "sourceLine": 3231,
+    "example": "Iguion + Murussu + Blue Element"
+  },
+  "snow-wolf": {
+    "summary": "Use a grenade to weaken the group, then switch to Wakka for the capture. Silence the Flan and deal with the dangerous Mafdet.",
+    "sourceLine": 3282,
+    "example": "Mafdet + Snow Wolf + Ice Flan"
+  },
+  "mafdet": {
+    "summary": "Prioritize the Mafdet's damage. Use controlled attacks to bring it within Auron's finishing range; avoid assuming a fixed damage amount.",
+    "sourceLine": 3282,
+    "example": "Mafdet + Snow Wolf + Ice Flan"
+  },
+  "ice-flan": {
+    "summary": "Silence the Flan, then reduce HP with fire, Lancet or a suitable weak attack. Finish with a capture weapon.",
+    "sourceLine": 3282,
+    "example": "Mafdet + Snow Wolf + Ice Flan"
+  },
+  "evil-eye": {
+    "summary": "Avoid grenades on the eyes because their HP is low. Remove the Mafdet separately, then use controlled fire damage and Wakka's capture attack.",
+    "sourceLine": 3296,
+    "example": "Mafdet + 2 Evil Eye"
+  },
+  "gold-element": {
+    "summary": "Silence the group, then renew silence when it wears off. Use water damage in controlled amounts before the capture.",
+    "sourceLine": 3333,
+    "example": "Gold Element + Larva"
+  },
+  "larva": {
+    "summary": "Silence the Larva and renew the status as needed. Use measured damage and a capture weapon; watch the other enemy's magic.",
+    "sourceLine": 3333,
+    "example": "Gold Element + Larva"
+  },
+  "kusariqqu": {
+    "summary": "A grenade can clear the weaker partners. Check remaining HP and finish with Auron, as suggested by the guide.",
+    "sourceLine": 3338,
+    "example": "Melusine + Kusariqqu + Aerouge"
+  },
+  "melusine": {
+    "summary": "Remove or control the other enemies, use Blizzard to lower HP, and finish with Wakka.",
+    "sourceLine": 3345,
+    "example": "Gold Element + Melusine + Buer"
+  },
+  "buer": {
+    "summary": "Use water and Lancet to reduce HP, then finish with Wakka. Watch for confusion and cure it promptly.",
+    "sourceLine": 3345,
+    "example": "Gold Element + Melusine + Buer"
+  },
+  "aerouge": {
+    "summary": "Control the other enemies first. Use water to weaken the Aerouge and finish with Wakka.",
+    "sourceLine": 3355,
+    "example": "Gold Element + Buer + Aerouge"
+  },
+  "iron-giant": {
+    "summary": "Blind it with a Smoke Bomb, then use Power Break and slow if available. The guide warns about its later attack cycle; finish before control expires.",
+    "sourceLine": 3388,
+    "example": "Iron Giant"
+  },
+  "qactuar": {
+    "summary": "The guide warns about evasion and escape. Use small, controlled damage and a reliable finisher; check HP before using a grenade.",
+    "sourceLine": 3375,
+    "example": "Qactuar"
+  },
+  "tonberry": {
+    "summary": "Use Dream Powder to stop its advance. Lower HP with carefully measured gems and finish with Auron. Renew sleep if needed.",
+    "sourceLine": 3489,
+    "example": "Tonberry"
+  },
+  "ghost": {
+    "summary": "Use a Silence Grenade; ordinary silence attacks are unreliable here. Reduce HP with elemental gems, then finish with Auron.",
+    "sourceLine": 3494,
+    "example": "Ghost"
+  },
+  "yowie": {
+    "summary": "Sleep the group, or blind it if sleep supplies are limited. Wakka can finish each Yowie separately.",
+    "sourceLine": 3500,
+    "example": "3 Yowie"
+  },
+  "thorn": {
+    "summary": "Sleep the group, then use controlled items to reduce HP. Finish with Auron before the targets wake.",
+    "sourceLine": 3506,
+    "example": "3 Thorn"
+  },
+  "valaha": {
+    "summary": "Control the pair with sleep or blind and lower HP with measured item damage. Check remaining HP before finishing.",
+    "sourceLine": 3511,
+    "example": "Valaha + Epaaj"
+  },
+  "epaaj": {
+    "summary": "Control the pair and weaken with measured item damage. Finish each separately and watch for status expiry.",
+    "sourceLine": 3511,
+    "example": "Valaha + Epaaj"
+  },
+  "nidhogg": {
+    "summary": "Sleep the Nidhogg, then silence the Dark Elements. Capture the elements first and return to the Nidhogg when it is safe.",
+    "sourceLine": 3515,
+    "example": "Nidhogg + 2 Dark Element"
+  },
+  "dark-element": {
+    "summary": "Silence the elements before they cast. Check their HP after the Silence Grenade, then finish with Auron if safe.",
+    "sourceLine": 3515,
+    "example": "Nidhogg + 2 Dark Element"
+  },
+  "imp": {
+    "summary": "Blind or silence the encounter as needed. In mixed Grenade formations the guide recommends prioritising safety; use water to weaken the Imp before finishing.",
+    "sourceLine": 3522,
+    "example": "2 Grenade + Imp"
+  },
+  "bandersnatch": {
+    "summary": "Control the fast Bandersnatch with sleep, then lower HP and finish with an appropriate capture weapon. Watch turn order.",
+    "sourceLine": 3574,
+    "example": "Bandersnatch"
+  },
+  "grat": {
+    "summary": "Sleep the Grats, control the Grenade separately, and check HP before using group damage. Finish the Grats before sleep expires.",
+    "sourceLine": 3604,
+    "example": "2 Grat + Grenade"
+  },
+  "grenade": {
+    "summary": "Blind the Grenade, then use measured damage while monitoring poison. Remove poison before it can kill the target and finish with a capture weapon.",
+    "sourceLine": 3604,
+    "example": "2 Grat + Grenade"
+  },
+  "bashura": {
+    "summary": "Sleep the Grats and poison the Bashura to lower HP. Remove poison before it can kill, then finish with a capture weapon.",
+    "sourceLine": 3612,
+    "example": "2 Grat + Bashura"
+  },
+  "behemoth": {
+    "summary": "Use sleep to control the target and adjust HP with measured attacks. If using poison, remove it before the final hit.",
+    "sourceLine": 4521,
+    "example": "Behemoth"
+  },
+  "mandragora": {
+    "summary": "Use Dream Powder to control it. Adjust HP with measured damage before finishing with a capture weapon.",
+    "sourceLine": 4522,
+    "example": "Mandragora"
+  },
+  "grendel": {
+    "summary": "Sleep the group and use carefully monitored poison to lower HP. Remove poison before the finishing hit.",
+    "sourceLine": 4527,
+    "example": "Grendel + Ahriman"
+  },
+  "ahriman": {
+    "summary": "Sleep the group and lower HP with controlled damage. Avoid instant-kill items when you need the capture.",
+    "sourceLine": 4527,
+    "example": "Grendel + Ahriman"
+  },
+  "dark-flan": {
+    "summary": "The guide uses silence and zombie to manage its healing. Track healing and poison carefully, then use a capture weapon for the finish.",
+    "sourceLine": 4510,
+    "example": "Dark Flan"
+  },
+  "splasher": {
+    "summary": "Underwater, use Tidus or Wakka with capture weapons. Weaken individual Splashers with elemental items, checking HP before each hit.",
+    "sourceLine": 4551,
+    "example": "4 Splasher"
+  },
+  "achelous": {
+    "summary": "Sleep the Achelous group while dealing with Maelspike. Finish each with a capture weapon after checking HP.",
+    "sourceLine": 4568,
+    "example": "Maelspike + 2 Achelous"
+  },
+  "maelspike": {
+    "summary": "Very high risk. The guide warns that Maelstrom can end the fight and sleep does not work on Maelspike. Blind it, raise survivability and use measured damage. Remove poison before the final hit.",
+    "sourceLine": 4560,
+    "example": "Maelspike + 2 Achelous"
+  },
+  "exoray": {
+    "summary": "Sleep the group, then use poison to lower HP. Remove poison before the last tick could kill the Exoray.",
+    "sourceLine": 4653,
+    "example": "2 Exoray + Ahriman"
+  },
+  "adamantoise": {
+    "summary": "Sleep and poison the Adamantoise, renewing sleep as needed. Remove poison near the end, then use Lancet or measured magic before finishing with Auron.",
+    "sourceLine": 4656,
+    "example": "Adamantoise"
+  },
+  "gemini-sword": {
+    "summary": "Use sleep and poison, tracking each Gemini separately. Cure poison before the final tick and finish with a capture weapon.",
+    "sourceLine": 4667,
+    "example": "2 Gemini"
+  },
+  "gemini-club": {
+    "summary": "Use sleep and poison, tracking each Gemini separately. Cure poison before the final tick and finish with a capture weapon.",
+    "sourceLine": 4667,
+    "example": "2 Gemini"
+  },
+  "wraith": {
+    "summary": "Check its elemental weakness first. Use suitable gems, or carefully measured shadow damage and poison, then finish with a capture weapon.",
+    "sourceLine": 4673,
+    "example": "Wraith"
+  },
+  "behemoth-king": {
+    "summary": "Very high risk. The guide uses a detailed defensive setup and turn-by-turn control. Prepare protection and review the full guide before attempting; avoid leaving the final hit to damage over time.",
+    "sourceLine": 4679,
+    "example": "Behemoth King"
+  },
+  "zaurus": {
+    "summary": "Sleep the Zaurus and record damage as you lower HP. Finish with Auron or another prepared capture user.",
+    "sourceLine": 4845,
+    "example": "Zaurus + Treasure Chest"
+  },
+  "floating-death": {
+    "summary": "Sleep the group and use an hourglass if appropriate. Track damage individually and finish with a capture weapon.",
+    "sourceLine": 4852,
+    "example": "2 Zaurus + Floating Death"
+  },
+  "puroboros": {
+    "summary": "The guide uses controlled fire healing and Healing Water to leave the fiends near defeat. Track HP closely and finish before Self-Destruct.",
+    "sourceLine": 4858,
+    "example": "3 Puroboros"
+  },
+  "master-coeurl": {
+    "summary": "Sleep the group and use an hourglass for control. Lower HP with measured items, removing poison before it kills.",
+    "sourceLine": 4865,
+    "example": "2 Master Coeurl + Floating Death"
+  },
+  "machea": {
+    "summary": "Blind the pair and use an hourglass if appropriate. Keep a damage tally and finish individually with capture weapons.",
+    "sourceLine": 4870,
+    "example": "2 Machea"
+  },
+  "master-tonberry": {
+    "summary": "Sleep it to control its advance. Reduce HP with measured damage and finish before it wakes or closes in.",
+    "sourceLine": 4882,
+    "example": "Master Tonberry"
+  },
+  "black-element": {
+    "summary": "The guide's mixed encounter uses shell and turn-order control. Silence the elements, track HP and avoid uncontrolled area damage.",
+    "sourceLine": 4906,
+    "example": "2 Black Element + Spirit"
+  },
+  "halma": {
+    "summary": "Prepare shell and control turn order in the mixed encounter. Check damage carefully before finishing each target with a capture weapon.",
+    "sourceLine": 4906,
+    "example": "2 Halma + Spirit"
+  },
+  "spirit": {
+    "summary": "Control the mixed encounter with shell and turn-order management. Weaken Spirit with measured damage and watch for dangerous attacks.",
+    "sourceLine": 4906,
+    "example": "2 Halma + Spirit"
+  },
+  "varuna": {
+    "summary": "Prepare shell or reflect as appropriate. Remove its haste with Purifying Salt if needed, then reduce HP carefully and finish with a capture weapon.",
+    "sourceLine": 4886,
+    "example": "Varuna"
+  },
+  "great-malboro": {
+    "summary": "Very high risk from Bad Breath. Prepare status protection and shell where useful, then control turn order and track HP. Review the guide's full setup before attempting.",
+    "sourceLine": 4936,
+    "example": "Great Malboro"
+  },
+  "demonolith": {
+    "summary": "Blind it and prepare stone protection. Use measured gems and silence as appropriate, monitoring its dangerous breath attacks. Finish with a capture weapon.",
+    "sourceLine": 4963,
+    "example": "2 Demonolith"
+  },
+  "dingo": {
+    "summary": "The guide uses Tidus to hit Dingo. For a capture, equip his capture weapon and check that the hit will finish it.",
+    "sourceLine": 417,
+    "basis": "combat"
+  },
+  "condor": {
+    "summary": "The guide uses Wakka for the flying target. Finish with his capture weapon.",
+    "sourceLine": 418,
+    "basis": "combat"
+  },
+  "water-flan": {
+    "summary": "The guide uses Lulu against Water Flan. For capture, weaken with controlled magic and finish with a physical capture hit.",
+    "sourceLine": 419,
+    "basis": "combat"
+  },
+  "dinonix": {
+    "summary": "The guide notes ice weakness and uses Tidus or Wakka. Avoid overkill when preparing a capture; cure petrification promptly.",
+    "sourceLine": 472,
+    "basis": "combat"
+  },
+  "killer-bee": {
+    "summary": "Wakka or ice magic can handle the Bee. Use a capture weapon for the final hit and check its low HP first.",
+    "sourceLine": 480,
+    "basis": "combat"
+  },
+  "yellow-element": {
+    "summary": "Water is the guide's suggested weakness. Weaken carefully and finish with a physical capture hit.",
+    "sourceLine": 482,
+    "basis": "combat"
+  },
+  "ragora": {
+    "summary": "Use fire or Lancet to lower HP and heal as needed. Leave enough HP for a capture weapon to finish.",
+    "sourceLine": 486,
+    "basis": "combat"
+  },
+  "mi-ihen-fang": {
+    "summary": "Tidus is the suggested first attacker. Avoid a critical hit when weakening and use Lancet or a small spell to adjust HP.",
+    "sourceLine": 658,
+    "basis": "combat"
+  },
+  "ipiria": {
+    "summary": "The guide warns that Ipiria acts quickly and can petrify. Use ice to weaken it and cure petrification before finishing.",
+    "sourceLine": 795,
+    "basis": "combat"
+  },
+  "floating-eye": {
+    "summary": "Wakka can target the eye and thunder can lower its HP. Watch for confusion and finish with a capture weapon.",
+    "sourceLine": 656,
+    "basis": "combat"
+  },
+  "white-element": {
+    "summary": "Fire and Lancet are suggested to reduce HP. Avoid killing it with magic and finish with a physical capture hit.",
+    "sourceLine": 664,
+    "basis": "combat"
+  },
+  "raldo": {
+    "summary": "Auron is the guide's choice for this armoured fiend. Check HP and use his capture weapon for the final hit.",
+    "sourceLine": 662,
+    "basis": "combat"
+  },
+  "bomb": {
+    "summary": "Ice is effective, but the guide warns about Self-Destruct. Work quickly and avoid leaving it to explode before the capture.",
+    "sourceLine": 652,
+    "basis": "combat"
+  },
+  "dual-horn": {
+    "summary": "Blind or power-break the target and consider poison. Cure poison before it kills and finish with a capture weapon.",
+    "sourceLine": 666,
+    "basis": "combat"
+  },
+  "vouivre": {
+    "summary": "The guide recommends Auron and warns about Fire Breath. Control its HP quickly and finish with a capture weapon.",
+    "sourceLine": 791,
+    "basis": "combat"
+  },
+  "raptor": {
+    "summary": "Ice is effective and Tidus or Wakka can target it. Watch for misses and preserve enough HP for a capture.",
+    "sourceLine": 875,
+    "basis": "combat"
+  },
+  "gandarewa": {
+    "summary": "The guide suggests Wakka and water. Use small attacks and finish with a capture weapon.",
+    "sourceLine": 859,
+    "basis": "combat"
+  },
+  "thunder-flan": {
+    "summary": "The guide uses water against this Flan. Weaken it in controlled steps and finish with a capture weapon.",
+    "sourceLine": 807,
+    "basis": "combat"
+  },
+  "red-element": {
+    "summary": "Ice is the suggested weakness. Use small amounts of damage and finish with a physical capture hit.",
+    "sourceLine": 878,
+    "basis": "combat"
+  },
+  "lamashtu": {
+    "summary": "Auron is suggested, but his damage can vary. Check remaining HP and avoid killing it before the capture hit.",
+    "sourceLine": 872,
+    "basis": "combat"
+  },
+  "funguar": {
+    "summary": "The guide warns about Pollen counters. Control nearby enemies first and prepare a safe finishing hit.",
+    "sourceLine": 855,
+    "basis": "combat"
+  },
+  "garuda": {
+    "summary": "Blind and power-break Garuda, then use poison or controlled attacks. Remove poison before it kills and finish with a capture weapon.",
+    "sourceLine": 889,
+    "basis": "combat"
+  },
+  "garm": {
+    "summary": "The guide suggests Wakka or lightning. Avoid instant-kill effects when capturing and finish with a capture weapon.",
+    "sourceLine": 1037,
+    "basis": "combat"
+  },
+  "simurgh": {
+    "summary": "Fire is effective against this fast bird. Use controlled fire to weaken it, then finish with a capture weapon.",
+    "sourceLine": 1049,
+    "basis": "combat"
+  },
+  "bite-bug": {
+    "summary": "The guide suggests ice or Wakka. Avoid overkill on this low-HP target and use a capture weapon for the final hit.",
+    "sourceLine": 1026,
+    "basis": "combat"
+  },
+  "snow-flan": {
+    "summary": "Fire is effective. Weaken with measured magic and finish with a capture weapon.",
+    "sourceLine": 1046,
+    "basis": "combat"
+  },
+  "bunyip": {
+    "summary": "Auron and Kimahri are suggested for this armoured target. Check damage and finish with a capture weapon.",
+    "sourceLine": 1040,
+    "basis": "combat"
+  },
+  "basilisk": {
+    "summary": "The guide recommends stone protection, slow, blind and poison. Cure petrification quickly and remove poison before the finishing hit.",
+    "sourceLine": 1028,
+    "basis": "combat"
+  },
+  "ochu": {
+    "summary": "The guide warns about poison and petrification. Heal promptly, control nearby enemies and finish with a capture weapon.",
+    "sourceLine": 1124,
+    "basis": "combat"
+  },
+  "sand-wolf": {
+    "summary": "The guide warns that Sand Wolves act quickly. Use measured elemental damage and finish with a capture weapon.",
+    "sourceLine": 2127,
+    "basis": "combat"
+  },
+  "alcyone": {
+    "summary": "Fire is effective but the bird is fast and Wakka may miss. Weaken carefully and finish with a capture weapon.",
+    "sourceLine": 2124,
+    "basis": "combat"
+  },
+  "mushussu": {
+    "summary": "The guide warns about lethal attacks. Act quickly, use ice or controlled items and finish with a capture weapon.",
+    "sourceLine": 2139,
+    "basis": "combat"
+  },
+  "zu": {
+    "summary": "Use power break, blind and slow as suggested by the guide. Monitor Sonic Boom and finish with a capture weapon.",
+    "sourceLine": 2150,
+    "basis": "combat"
+  },
+  "sand-worm": {
+    "summary": "Use sleep and poison to control its large HP pool. Renew sleep as needed and remove poison before it kills, then finish with a capture weapon.",
+    "sourceLine": 2144,
+    "basis": "combat"
+  },
+  "cactuar": {
+    "summary": "The guide warns about speed, evasion and escape. Use controlled items, check HP and finish quickly with a capture weapon.",
+    "sourceLine": 2133,
+    "basis": "combat"
+  },
+  "shred": {
+    "summary": "Blind it to reduce the danger. Avoid instant-kill effects if capturing and finish with a capture weapon.",
+    "sourceLine": 2830,
+    "basis": "combat"
+  }
+}

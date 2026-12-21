@@ -187,6 +187,7 @@ details.zone{border-color:#35495b;background:#161e27}
 .mobile-selected:empty,.mobile-pages:empty{display:none!important}
 </style>
 <link rel="stylesheet" href="steals.css">
+<link rel="stylesheet" href="capture.css">
 </head>
 <body>
 <div class="shell">
@@ -199,6 +200,7 @@ details.zone{border-color:#35495b;background:#161e27}
     <nav id="toolNav" aria-label="Workspace">
       <button id="eqtab" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></svg>Equipment</button>
     <button type="button" id="stealtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM8 9V5h8v4"/></svg>Steal Finder</button>
+      <button type="button" id="capturetab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9l2 2 5-5M8 15h8"/></svg>Capture Guide</button>
       </nav>
     <div class="rail-footer"><span class="status-dot"></span>Local workspace<br><small>Read-only archive</small></div>
   </aside>
@@ -284,6 +286,30 @@ details.zone{border-color:#35495b;background:#161e27}
           </div>
         </div>
       </section>
+
+      <section id="capture" hidden>
+        <div class="page-heading"><div><div class="eyebrow">Challenge workspace</div><h1>Capture Guide</h1>
+        <p>Track five captures of every capturable fiend for the challenge run.</p></div></div>
+        <div class="panel capture-overview">
+          <div class="capture-stats"><strong id="captureTotal">0 / 510</strong><span id="capturePercent">0%</span></div>
+          <progress id="captureProgress" max="510" value="0" aria-label="Overall capture progress"></progress>
+          <p id="captureStorage" class="hint" role="status">Progress is saved in this browser on this device.</p>
+        </div>
+        <div class="panel capture-filters">
+          <label class="field"><span>Fiend name</span><input id="captureSearch" placeholder="Search fiends"></label>
+          <label class="field"><span>Area</span><select id="captureArea"><option value="">All areas</option></select></label>
+          <label class="check"><input type="checkbox" id="captureHide">Hide completed</label>
+        </div>
+        <div class="section-heading"><h2>Fiends by area</h2><button type="button" class="secondary" id="captureReset">Reset progress</button></div>
+        <p class="results-note">Select + after a capture. Use − to correct a count. Each fiend has a target of five.</p>
+        <details class="panel capture-basics"><summary>Capture basics</summary>
+          <p>Equip a Capture weapon for the finishing physical hit. Use status effects and measured damage to prepare the target. Check HP and turn order as you go.</p>
+          <p>Poison can kill a fiend before the capture. Remove it when the next tick could be lethal. Instant-kill effects and damaging items can also remove a target without capturing it.</p>
+          <p>Advice draws on Zzanmato's challenge guide. Some early entries adapt combat notes for capture. Damage and turn order can vary with your setup.</p>
+        </details>
+        <div id="captureResults"></div>
+        <p class="hint capture-source">Roster reference · <a href="https://jegged.com/Games/Final-Fantasy-X/Monster-Arena/" target="_blank" rel="noopener">Monster Arena</a> · <a href="https://www.supercheats.com/playstation2/walkthroughs/finalfantasyx-walkthrough20.txt" target="_blank" rel="noopener">Zzanmato’s challenge guide</a></p>
+      </section>
     </main>
   </div>
 </div>
@@ -291,5 +317,6 @@ details.zone{border-color:#35495b;background:#161e27}
 <script src="app.js?v=2"></script>
 <script src="strategies.js"></script>
 <script src="steals.js"></script>
+<script src="capture.js"></script>
 </body>
 </html>
