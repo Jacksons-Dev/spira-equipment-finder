@@ -35,3 +35,11 @@ test('ability-only results include names for all outcomes',()=>{
   assert.ok(result.outcomes.length);
   assert.ok(result.outcomes.every(o=>typeof o.gear_name==='string'&&o.gear_name.length));
 });
+
+test('typing an ability filters results before selection',()=>{
+  const typed=engine.request('/api/search?abilityText=lightningstrike');
+  const selected=engine.request('/api/search?ability=38');
+  assert.deepEqual(typed,selected);
+  assert.equal(engine.request('/api/search?abilityText=nosuchability').length,0);
+  assert.ok(engine.request('/api/search?abilityText=lightning').length>=typed.length);
+});

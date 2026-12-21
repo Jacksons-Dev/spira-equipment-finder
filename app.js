@@ -31,19 +31,21 @@ $('selected').onclick=e=>{
 $('abilities').onchange=e=>{
   let id=Number(e.target.dataset.ab);
   e.target.checked?chosen.add(id):chosen.delete(id);
+  $('abilityFilter').value='';
   abilityList();$('abilities').querySelector('[data-ab="'+id+'"]')?.focus();scheduleRefresh();
 };
-$('abilityFilter').oninput=abilityList;
+$('abilityFilter').oninput=()=>{abilityList();scheduleRefresh()};
 $('abilityFilter').onkeydown=e=>{
   if(e.key!=='Enter')return;
   e.preventDefault();
   let term=normalizeAbility(e.target.value);
   let matches=[...abilities].filter(([id,n])=>normalizeAbility(n)===term);
-  if(matches.length===1){chosen.add(matches[0][0]);abilityList();scheduleRefresh()}
+  if(matches.length===1){chosen.add(matches[0][0]);e.target.value='';abilityList();scheduleRefresh()}
 };
 function query(){
   let p=new URLSearchParams();
   for(let k of ['q','gear','kind','character','slots','empty','sort','killer'])p.set(k,$(k).value);
+  p.set('abilityText',$('abilityFilter').value);
   p.set('override',$('override').checked?'1':'0');
   p.set('include',$('include').checked?'1':'0');
   for(let a of chosen)p.append('ability',a);

@@ -2,7 +2,7 @@
 const localRequest=(()=>{
   let worker,sequence=0,pending=new Map(),failure;
   try{
-    worker=new Worker(new URL('worker.js',document.baseURI));
+    worker=new Worker(new URL('worker.js?v=2',document.baseURI));
     worker.onmessage=({data})=>{
       let p=pending.get(data.id);
       if(!p)return;

@@ -32,6 +32,7 @@
   }
   function create(data){
     const gearName=o=>root.SpiraGearNames.nameFor(o.character,o.kind,o.slots,o.abilities);
+    const abilityNames=data.abilities.map(a=>[a.id,a.name.toLowerCase().replace(/[^a-z0-9]/g,'')]);
     const groups=[];
     for(let a of data.abilities)groups[a.id]=a.group_id;
     const enemies=new Map(data.enemies.map(e=>[e.id,e]));
@@ -94,7 +95,8 @@
     }
     function parse(q){
       let party=[...new Set((q.getAll('party').length?q.getAll('party'):[0,1,2,3,4,5,6]).map(Number))].sort((a,b)=>a-b);
-      return {party,killer:Number(q.get('killer')??0),override:q.get('override')==='1',
+      let abilityText=(q.get('abilityText')??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+      return {party,typedAbilities:abilityText?new Set(abilityNames.filter(([,n])=>n.includes(abilityText)).map(([id])=>id)):null,killer:Number(q.get('killer')??0),override:q.get('override')==='1',
         char:Number(q.get('character')??-1),kind:q.get('kind')??'either',
         slots:Number(q.get('slots')??-1),empty:Number(q.get('empty')??-1),
         gear:(q.get('gear')??'').trim().toLowerCase(),required:q.getAll('ability').map(Number),term:(q.get('q')??'').toLowerCase(),
@@ -104,7 +106,8 @@
       return (!checkCharacter||f.char===-1||o.character===f.char)&&
         (f.kind==='either'||o.kind===f.kind)&&(f.slots===-1||o.slots===f.slots)&&
         (f.empty===-1||o.empty===f.empty)&&f.required.every(a=>o.abilities.includes(a))&&
-        (!f.gear||gearName(o).toLowerCase().includes(f.gear));
+        (!f.gear||gearName(o).toLowerCase().includes(f.gear))&&
+        (!f.typedAbilities||o.abilities.some(a=>f.typedAbilities.has(a)));
     }
     const percent=n=>n*100/POPULATION;
     function search(q){
