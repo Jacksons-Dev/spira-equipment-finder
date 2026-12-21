@@ -41,6 +41,7 @@
      const target=link.getAttribute('href')==='#walkthrough'?'#zone-1':link.getAttribute('href');
      frame.contentWindow.history.replaceState(null,'',target);
      frame.contentWindow.dispatchEvent(new Event('guide-section-change'));
+     if(window.matchMedia('(max-width: 800px)').matches)sections.open=false;
 
     });
    });
@@ -89,7 +90,7 @@
   page.addEventListener('hashchange',updateZone);
   page.addEventListener('guide-section-change',updateZone);
   updateZone();
-  sections.open=true;ready=true;frame.style.visibility='visible';
+  sections.open=!window.matchMedia('(max-width: 800px)').matches;ready=true;frame.style.visibility='visible';
  });
  for(const [id,[button]] of Object.entries(entries)){
   document.getElementById(button).onclick=()=>{if(location.hash!=='#'+id)location.hash=id;else select();};
