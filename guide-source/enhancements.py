@@ -10,7 +10,7 @@ def enhance(page, old_nav, zones, equipment_rows):
     navigation = ''.join(f'<li>{anchor(i,t)}</li>' for i,t in [
         ('foreword','Foreword'),('contents','Contents'),('challenge','About this Challenge'),
         ('characters','Characters'),('equipment','Weapons and Armours')])
-    navigation += '<li><details class="nav-group"><summary>Walkthrough</summary><ul><li>'+anchor('walkthrough','Walkthrough overview')+'</li>'+zone_links+'</ul></details></li>'
+    navigation += '<li><details class="nav-group"><summary>Walkthrough</summary><ul>'+zone_links+'</ul></details></li>'
     navigation += '<li>'+anchor('credits','Credits')+'</li><li>'+anchor('changelog','Version history')+'</li>'
     page = page.replace(old_nav, navigation)
     page = page.replace('<h2>Contents</h2><details open><summary>Browse guide sections</summary><ul>'+navigation+'</ul></details>',

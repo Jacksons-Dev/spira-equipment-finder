@@ -11,6 +11,7 @@ def supplemented_locations():
         20:'Submerged Ruins · 200 Gil',
         35:'Stairwell · Withered Bouquet location',
         39:'Main Hall · Flint location',
+        61:'Besaid Valley · Phoenix Down chest',
         62:'Besaid Valley · Hi-Potion',
         64:'Besaid Valley · Antidote ×2',
         66:'Besaid Village · Phoenix Down',
@@ -49,6 +50,8 @@ def supplemented_locations():
     # Replace the less specific Besaid Valley and village references with the requested views.
     manifest['2'] = [e for e in manifest['2'] if e[0] not in ('location-12.webp','location-14.webp')]
     manifest['2'][2:2] = [hxc(i) for i in (62,64,66,68,69)]
+    manifest['2'][2:2] = [['besaid-valley-phoenix-down.png', labels[61], '',
+                           'User-supplied screenshot']]
     add(3,[118])
     add(5,[186,196])
     add(6,[211,213,220,221])

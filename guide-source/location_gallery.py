@@ -19,10 +19,11 @@ def add_location_galleries(page):
                 ring = f'<span class="item-ring" style="left:{x}%;top:{y}%" aria-hidden="true"></span>'
             note = ' · ' + escape(options['note']) if 'note' in options else ''
             label = escape(label)
+            attribution = f'<a href="{source}">{provider}</a>' if source else provider
             figures.append(
                 f'<figure><button class="marked-map map-open" type="button" aria-label="Enlarge {label}">'
                 f'<img loading="lazy" src="guide-images/{filename}" alt="{label}">{ring}'
-                f'</button><figcaption>{label} · Screenshot via <a href="{source}">{provider}</a>{note}</figcaption></figure>'
+                f'</button><figcaption>{label} · {attribution}{note}</figcaption></figure>'
             )
         gallery = ('<details class="zone-detail location-gallery"><summary>Images · Item locations</summary>'
                    '<p class="map-key-note">Full game screens show the minimap where available. '

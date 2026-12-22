@@ -269,4 +269,10 @@ destination = Path(__file__).resolve().parent.parent / 'challenge-guide'
 destination.mkdir(exist_ok=True)
 page = page.replace('<header>', '<header><a class="site-return" href="../">← Spira Challenge · Equipment and tools</a>', 1)
 page = page.replace('</style>', '.site-return{display:inline-block;position:relative;z-index:1;margin-bottom:1rem;text-decoration:none;font-size:.95rem}.site-return:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style>', 1)
+from opening_layout import improve_opening
+page = improve_opening(page)
+from intro_layout import improve_intro
+page = improve_intro(page)
+from besaid_layout import improve_besaid
+page = improve_besaid(page)
 (destination / 'index.html').write_text(page, encoding='utf-8')
