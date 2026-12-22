@@ -279,9 +279,13 @@ from liki_layout import improve_liki
 page = improve_liki(page)
 from kilika_layout import improve_kilika
 page = improve_kilika(page)
+from luca_layout import improve_luca
+page = improve_luca(page)
+from miihen_layout import improve_miihen
+page = improve_miihen(page)
 from temple_layout import fold_temple_solutions
 page = fold_temple_solutions(page)
-for zone, label in [('liki', 'S.S. Liki'), ('3', 'Kilika'), ('winno', 'S.S. Winno')]:
+for zone, label in [('liki', 'S.S. Liki'), ('3', 'Kilika'), ('winno', 'S.S. Winno'), ('4', 'Luca'), ('5', 'Mi’ihen Highroad')]:
     import re
     page = re.sub(r'(<a href="#zone-' + zone + r'">' + re.escape(label) + r') <span class="nav-status[^"]*">(?:Draft|Pending)</span>(</a>)', r'\1\2', page)
 page = __import__('re').sub(r'[ \t]+(?=\r?$)', '', page, flags=__import__('re').M)
