@@ -275,4 +275,14 @@ from intro_layout import improve_intro
 page = improve_intro(page)
 from besaid_layout import improve_besaid
 page = improve_besaid(page)
+from liki_layout import improve_liki
+page = improve_liki(page)
+from kilika_layout import improve_kilika
+page = improve_kilika(page)
+from temple_layout import fold_temple_solutions
+page = fold_temple_solutions(page)
+for zone, label in [('liki', 'S.S. Liki'), ('3', 'Kilika'), ('winno', 'S.S. Winno')]:
+    import re
+    page = re.sub(r'(<a href="#zone-' + zone + r'">' + re.escape(label) + r') <span class="nav-status[^"]*">(?:Draft|Pending)</span>(</a>)', r'\1\2', page)
+page = __import__('re').sub(r'[ \t]+(?=\r?$)', '', page, flags=__import__('re').M)
 (destination / 'index.html').write_text(page, encoding='utf-8')
